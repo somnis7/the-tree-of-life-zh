@@ -8,6 +8,8 @@
 
 右下角可切换中英文，以及“紧凑／标准／大”三档字号，显示偏好会自动保存。使用系统字体，无需下载在线字体。
 
+器官阶段已补充正常模式心脏 I–XXX 的说明、前 15 项器官里程碑，以及器官 I–VIII 的说明。肾脏、肺、肠道的主体内容和后续阶段仍待完善。
+
 ## 参与汉化
 
 基础词条见 [js/i18n/zh-CN.js](js/i18n/zh-CN.js)；生命、蛋白质和 DNA 见 [molecular.js](js/i18n/molecular.js)；细胞和组织见 [progression.js](js/i18n/progression.js)。详细步骤和术语约定见 [汉化指南](docs/translation.md)。

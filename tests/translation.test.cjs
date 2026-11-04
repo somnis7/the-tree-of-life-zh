@@ -5,9 +5,29 @@ const vm = require('node:vm');
 const path = require('node:path');
 function runtime() {
     const context = vm.createContext({ localStorage: { getItem: () => null } });
-    for (const file of ['zh-CN.js', 'progression.js', 'molecular.js', 'runtime.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/i18n', file), 'utf8'), context);
+    for (const file of ['zh-CN.js', 'progression.js', 'molecular.js', 'organs.js', 'runtime.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/i18n', file), 'utf8'), context);
     return context.LifeI18n;
 }
+
+test('heart descriptions distinguish historical levels, column totals, and reset income', () => {
+    const t = runtime().translate;
+    assert.equal(t("Right Column Token II buyable's total column amount is based on best but Strange Quark coefficient is 10"), '右列代币 II 购买项的整列等级总和改用历史最高值，但奇夸克 Strange Quark 的系数变为 10');
+    assert.equal(t('gain and Token II amounts (the x in the formula) are based on best'), '产量翻倍；代币 II 购买项等级（公式中的 x）改用历史最高值');
+    assert.equal(t('gain and gain 10% of your Organs on reset per second'), '产量；每秒获得器官重置收益的 10%');
+    assert.equal(t("Token II buyables' cost exponent is .75"), '代币 II 购买项的花费指数变为 .75');
+});
+
+test('organ milestones preserve counters and distinguish costs from effects', () => {
+    const t = runtime().translate;
+    assert.equal(t('21 Organ resets'), '21 次器官重置');
+    assert.equal(t('Cost: 1e300 OB'), '花费：1e300 OB');
+    assert.equal(t('Cost: 5e127 DB'), '花费：5e127 DB');
+    assert.equal(t('Reward: Organ milestones*.75 count towards Tissues IX.'), '奖励：器官里程碑数量 × .75 也计入组织 IX。');
+    assert.equal(t('You can potentially gain 1.234e567'), '对应搏动阶段的产量：1.234e567');
+    assert.equal(t('and 20.92'), '和 20.92');
+    assert.equal(t('sqrt(1+C)'), 'sqrt(1+C)');
+    assert.equal(t('player.or.deoxygenated_blood.points'), 'player.or.deoxygenated_blood.points');
+});
 test('exact terms stay distinct and include the English names', () => {
     const t = runtime().translate;
     assert.equal(t('Totipotent'), '全能 Totipotent');
