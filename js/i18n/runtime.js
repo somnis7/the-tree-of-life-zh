@@ -9,12 +9,10 @@
         .sort((a, b) => b.length - a.length).map(escape).join('|') + ')\\b', 'g');
     let language = 'zh-CN';
     try { language = localStorage.getItem('life-translation-language') || language; } catch (_) {}
-    const textSizes = [0.9, 1, 1.12];
-    let textSize = 1;
-    try {
-        const stored = Number(localStorage.getItem('life-translation-text-size'));
-        if (textSizes.includes(stored)) textSize = stored;
-    } catch (_) {}
+    if (root.location) {
+        const requested = new URLSearchParams(root.location.search).get('lang');
+        if (requested === 'en' || requested === 'zh-CN') language = requested;
+    }
     const htmlCache = new Map();
     function translateTerms(text) {
         return text.replace(termPattern, (match, offset, source) => {
@@ -105,24 +103,11 @@
         }
         if (node.children) node.children.forEach(child => translateVNode(child, component));
     }
-    // Standard upgrades end in two line breaks followed by a price and a currency.
-    // Group those existing nodes so the footer can align across cards of different lengths.
-    function layoutUpgrade(vnode, component) {
-        const content = vnode?.children?.[0];
-        const children = content?.children;
-        if (!children) return;
-        const cost = children.findIndex(child => /^\s*Cost:/.test(child.text || ''));
-        if (cost < 2 || children[cost - 1].tag !== 'br' || children[cost - 2].tag !== 'br') return;
-        const footer = component.$createElement('span', { staticClass: 'life-card-cost' }, children.slice(cost));
-        content.data = Object.assign({}, content.data, { staticClass: 'life-upgrade-content' });
-        content.children = [...children.slice(0, cost - 2), footer];
-    }
     function installRender() {
         const render = this.$options.render;
         if (!render || render.lifeTranslated) return;
         function localizedRender() {
             const vnode = render.apply(this, arguments);
-            if (this.$options.name === 'upgrade') layoutUpgrade(vnode, this);
             translateVNode(vnode, this);
             return vnode;
         }
@@ -149,62 +134,18 @@
         htmlCache.clear();
         try { localStorage.setItem('life-translation-language', language); } catch (_) {}
         refreshTree(gameRoot());
-        if (typeof document !== 'undefined') updateControls();
-    }
-    function setTextSize(size) {
-        if (!textSizes.includes(size)) return;
-        textSize = size;
-        try { localStorage.setItem('life-translation-text-size', String(size)); } catch (_) {}
-        if (typeof document !== 'undefined') {
-            document.documentElement.style.setProperty('--life-text-scale', size);
-            const button = document.getElementById('life-text-size');
-            if (button) button.textContent = language === 'zh-CN'
-                ? '字号：' + ({ 0.9: '紧凑', 1: '标准', 1.12: '大' })[size]
-                : 'Text: ' + ({ 0.9: 'Small', 1: 'Normal', 1.12: 'Large' })[size];
-        }
+        if (typeof document !== 'undefined') document.documentElement.lang = language;
     }
     root.LifeI18n = {
-        translate, translateHTML, translateVNode, setLanguage, setTextSize,
+        translate, translateHTML, translateVNode, setLanguage,
         get language() { return language; },
-        get textSize() { return textSize; },
         getMissing: () => Array.from(missing).sort(),
     };
-    function updateControls() {
-        document.documentElement.lang = language === 'zh-CN' ? 'zh-CN' : 'en';
-        const button = document.getElementById('life-language');
-        button.textContent = language === 'zh-CN' ? 'English' : '简体中文';
-        button.setAttribute('aria-label', language === 'zh-CN' ? 'Switch to English' : '切换为简体中文');
-        document.getElementById('life-controls').setAttribute('aria-label', language === 'zh-CN' ? '显示设置' : 'Display settings');
-        setTextSize(textSize);
-    }
-    function mountControls() {
-        if (document.getElementById('life-controls')) return;
-        if (!document.querySelector('meta[name="viewport"]')) {
-            const viewport = document.createElement('meta');
-            viewport.name = 'viewport';
-            viewport.content = 'width=device-width, initial-scale=1';
-            document.head.appendChild(viewport);
-        }
-        const toolbar = document.createElement('div');
-        toolbar.id = 'life-controls';
-        toolbar.setAttribute('role', 'group');
-        const sizeButton = document.createElement('button');
-        sizeButton.id = 'life-text-size';
-        sizeButton.className = 'opt';
-        sizeButton.addEventListener('click', () => setTextSize(textSizes[(textSizes.indexOf(textSize) + 1) % textSizes.length]));
-        toolbar.appendChild(sizeButton);
-        const button = document.createElement('button');
-        button.id = 'life-language';
-        button.className = 'opt';
-        button.addEventListener('click', () => setLanguage(language === 'zh-CN' ? 'en' : 'zh-CN'));
-        toolbar.appendChild(button);
-        document.body.appendChild(toolbar);
-        updateControls();
-        // A userscript can be installed after the game's first Vue mount.
-        refreshTree(gameRoot());
-    }
     if (typeof document !== 'undefined') {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountControls, { once: true });
-        else mountControls();
+        document.documentElement.lang = language;
+        // Userscripts can be installed after Vue has mounted.
+        const refresh = () => refreshTree(gameRoot());
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh, { once: true });
+        else refresh();
     }
 })(typeof window === 'undefined' ? globalThis : window);

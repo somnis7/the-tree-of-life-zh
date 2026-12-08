@@ -6,7 +6,7 @@
 
 汉化站首页已内置续篇和中文显示。此前在作者的域名游玩时，请从那边的设置导出存档，再到汉化站导入；两个网站各自保存进度。[中文版入口](https://somnis7.github.io/the-tree-of-life-zh/)
 
-用浏览器的用户脚本管理器安装 `continuation.user.js`，然后刷新原来的游戏标签页。继续使用平时玩的浏览器和配置，页面右下角会出现语言和字号按钮。原站仍负责读取、保存游戏进度。[续篇原站](https://tzh391.github.io/The-Modding-Tree/next/)
+用浏览器的用户脚本管理器安装 `continuation.user.js`，然后刷新原来的游戏标签页即可显示中文。临时查看英文可在网址末尾加上 `?lang=en`，中文入口使用 `?lang=zh-CN`。字号可用浏览器缩放调整。[续篇原站](https://tzh391.github.io/The-Modding-Tree/next/)
 
 ## 使用离线版
 

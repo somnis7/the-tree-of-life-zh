@@ -157,12 +157,14 @@ test('challenge rules keep coefficients, exponents, and goals intact', () => {
     assert.equal(t('Requires: 6e11 Cells on reset'), '需要：细胞重置收益达到 6e11');
     assert.equal(t('α  →  ∂γ = x^1.05'), 'α  →  ∂γ = x^1.05');
 });
-test('font sizes accept only supported display settings', () => {
-    const api = runtime();
-    api.setTextSize(1.12);
-    assert.equal(api.textSize, 1.12);
-    api.setTextSize(5);
-    assert.equal(api.textSize, 1.12);
+test('a language link overrides the saved preference without adding controls', () => {
+    for (const [search, expected] of [['?lang=en', 'en'], ['?lang=zh-CN', 'zh-CN'], ['?lang=unknown', 'zh-CN']]) {
+        const document = { documentElement: {}, readyState: 'loading', addEventListener() {} };
+        const context = vm.createContext({ location: { search }, URLSearchParams, document, localStorage: { getItem: () => 'zh-CN' } });
+        for (const script of scripts) script.runInContext(context);
+        assert.equal(context.LifeI18n.language, expected);
+        assert.equal(document.documentElement.lang, expected);
+    }
 });
 
 test('new-game hydrogen cards, production, loss and unlock requirements render complete sentences', () => {

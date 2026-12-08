@@ -12,7 +12,6 @@ html = (args.source / "index.html").read_text(encoding="utf-8-sig")
 if 'onload="loadContinuation()"' not in html:
     parser.error("source must point to the Chemistry Continued game")
 html = html.replace('</head>', '<script src="continuation.user.js"></script>\n</head>', 1)
-html = html.replace('<link href="https://fonts.googleapis.com/css?family=Inconsolata" rel="stylesheet">', '')
 with ZipFile(args.output, "w", ZIP_DEFLATED) as archive:
     for directory in ("css", "js", "resources"):
         for file in sorted((args.source / directory).rglob("*")):

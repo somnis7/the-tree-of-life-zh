@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         生命树续篇 · 简体中文
 // @namespace    https://github.com/somnis7/the-tree-of-life-zh
-// @version      2026.12.08.2
+// @version      2026.12.08.3
 // @description  The Tree of Life — Chemistry Continued 普通模式汉化至植物阶段
 // @match        https://tzh391.github.io/The-Modding-Tree/next/*
 // @run-at       document-end
@@ -12,9 +12,6 @@
 (function () {
     'use strict';
     if (window.LifeI18n) return;
-    const style = document.createElement('style');
-    style.textContent = "/* System fonts work offline; tabular figures keep changing numbers aligned. */\n:root {\n    --life-text-scale: 1;\n    --life-card-type: max(13px, calc(14.5px * var(--life-text-scale)));\n    --life-card-width: min(44vw, calc(180px * var(--life-text-scale)));\n}\nhtml body, html body * {\n    font-family: \"Segoe UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif;\n    font-weight: 400;\n    font-variant-numeric: tabular-nums;\n}\nhtml body { font-size: calc(15px * var(--life-text-scale)); line-height: 1.65; }\nhtml body h1, html body h2, html body h3, html body b, html body strong { font-weight: 650; }\nhtml body button { font-weight: 500; }\nhtml body button b, html body button strong { font-weight: 600; }\nhtml body code, html body pre { font-family: \"Cascadia Code\", Consolas, \"Microsoft YaHei\", monospace; }\nhtml body .buyable {\n    box-sizing: border-box; width: 220px; height: auto; min-height: 250px;\n    padding: 16px 12px; border-radius: 18px;\n    font-size: calc(13px * var(--life-text-scale)); line-height: 1.65;\n    color: #242020; vertical-align: top; overflow-wrap: anywhere;\n}\nhtml body .buyable h2 { font-size: 1.08em; }\nhtml body .buyable h3 { font-size: 1.12em; }\nhtml body .buyable b { font-weight: 500; }\nhtml body .upg {\n    box-sizing: border-box; width: 132px; min-height: 154px; padding: 10px 8px;\n    border-radius: 14px; font-size: calc(12px * var(--life-text-scale)); line-height: 1.6;\n    color: #242020; overflow-wrap: anywhere; vertical-align: top;\n}\nhtml body .upg h3 { font-size: 1.1em; }\nhtml body button.upg[id^=\"upgrade-\"],\nhtml body button.buyable[id^=\"buyable-\"] {\n    width: var(--life-card-width) !important;\n    height: auto !important;\n    min-height: 9.4em;\n    max-width: 100%;\n    padding: .72em .82em;\n    font-size: var(--life-card-type) !important;\n    line-height: 1.48;\n    color: #171917;\n    word-break: normal;\n    overflow-wrap: anywhere;\n    line-break: strict;\n    transition-property: background-color, border-color, box-shadow, transform;\n}\nhtml body button.buyable[id^=\"buyable-\"] {\n    width: min(82vw, calc(215px * var(--life-text-scale))) !important;\n    min-height: 10.5em;\n}\nhtml body button:is(.upg, .buyable).can,\nhtml body button.story-title {\n    background-image: linear-gradient(#ffffff85, #ffffff85);\n}\nhtml body button.upg:has(> .life-upgrade-content) { display: flex; align-items: stretch; }\n.life-upgrade-content {\n    display: flex;\n    flex-direction: column;\n    gap: .32em;\n    width: 100%;\n    min-width: 0;\n    margin: 0;\n}\n.life-upgrade-content > span,\n.life-upgrade-content h3 {\n    margin: 0;\n    text-align: start;\n}\n.life-upgrade-content > span > br:first-child,\n.life-upgrade-content h3 + br,\nhtml body button.buyable h2 + br { display: none; }\nhtml body .life-upgrade-content h3,\nhtml body button.buyable h2 {\n    display: block;\n    font-size: 1.16em;\n    line-height: 1.35;\n    color: inherit;\n}\nhtml body .life-upgrade-content h3 bdi { font-weight: inherit; }\n/* Older descriptions shrink an entire sentence inline to fit the original fixed button. */\n.life-upgrade-content > span > :is(bdi, span)[style*=\"font-size\"],\nbutton.buyable > span[style*=\"pre-line\"] > :is(bdi, span)[style*=\"font-size\"] {\n    font-size: inherit !important;\n}\n.life-upgrade-content > .life-card-cost {\n    margin-block-start: auto;\n    padding-block-start: .4em;\n    border-block-start: 1px solid #15191540;\n    font-weight: 600;\n}\nhtml body button.buyable[id^=\"buyable-\"] > span:has(> h2),\nhtml body button.buyable[id^=\"buyable-\"] > span[style*=\"pre-line\"] {\n    display: block;\n    text-align: start;\n}\nhtml body button.buyable[id^=\"buyable-\"] h2 { margin-bottom: .4em; text-align: start; }\n/* Conventional upgrade tables have a Vue wrapper for each column, including locked slots. */\n.upgRow:has(> div > .upgAlign :is(button.upg, button.buyable)) {\n    align-items: stretch;\n    gap: 8px;\n    padding-block: 4px;\n}\n.upgRow:has(> div > .upgAlign :is(button.upg, button.buyable)) > div:not(:has(> .upgAlign)) { display: none; }\n.upgRow > div:has(> .upgAlign :is(button.upg, button.buyable)),\n.upgRow > div > .upgAlign:has(:is(button.upg, button.buyable)) {\n    display: flex;\n    max-width: 100%;\n    margin: 0 !important;\n}\n.upgRow > div > .upgAlign > button.upg,\n.upgRow > div > .upgAlign > div:has(> button.buyable),\n.upgRow > div > .upgAlign > div > button.buyable { margin: 0; }\nhtml body .story { box-sizing: border-box; }\nhtml body .story-title { font-size: max(17px, 1.15em); padding: .22em .6em .25em .3em; }\nhtml body .story-text {\n    padding: .8em 1em 1em;\n    text-align: start;\n    line-height: 1.72;\n    overflow-wrap: anywhere;\n}\nhtml body .story-text > span { text-align: inherit; }\nhtml body .story-text h1 > bdi[style*=\"#cc0033\" i] { color: #ff7596 !important; }\nhtml body :is(.col.right, .fullWidth):has(.story, .upg, .buyable) {\n    box-sizing: border-box;\n    padding-bottom: 66px;\n}\nhtml body .tile {\n    box-sizing: border-box;\n    width: 82px;\n    height: auto;\n    min-height: 142px;\n    padding: 8px 5px;\n    border-radius: 11px;\n    font-size: calc(11.5px * var(--life-text-scale));\n    line-height: 1.5;\n    color: #171723;\n    overflow-wrap: anywhere;\n}\nhtml body .tile h3 { font-size: 1.05em; }\nhtml body .tile.can:hover { transform: translateY(-1px); }\nhtml body .milestone, html body .milestoneDone {\n    box-sizing: border-box; height: auto; min-height: 84px; padding: 12px 14px;\n    font-size: calc(14px * var(--life-text-scale)); line-height: 1.65; color: #202820;\n}\nhtml body .challenge {\n    box-sizing: border-box; width: 310px; height: auto; min-height: 330px;\n    padding: 18px 16px; border-radius: 18px;\n    font-size: calc(14px * var(--life-text-scale)); line-height: 1.7;\n    color: #292323; overflow-wrap: anywhere;\n}\nhtml body .tabButton { font-size: calc(16px * var(--life-text-scale)); line-height: 1.5; padding: 7px 14px; }\nhtml body .opt {\n    box-sizing: border-box; min-width: 126px; height: auto; min-height: 86px;\n    padding: 10px; border-radius: 15px;\n    font-size: calc(14px * var(--life-text-scale)); line-height: 1.6; color: #303030;\n}\nhtml body .longUpg {\n    min-width: 150px; height: auto; min-height: 52px; padding: 8px 12px;\n    border-radius: 14px; font-size: calc(13px * var(--life-text-scale)); line-height: 1.5;\n}\nhtml body .buyable.can:hover, html body .upg.can:hover { transform: translateY(-2px); }\nhtml body .buyable.bought:hover, html body .upg.bought:hover { transform: none; }\nhtml body .link { -webkit-text-stroke-width: 0; font-weight: 500; }\n#life-controls {\n    position: fixed; right: 12px; bottom: 12px; z-index: 10000;\n    display: flex; align-items: center; gap: 6px; padding: 5px;\n    border: 1px solid #7776; border-radius: 13px; background: #171717e8;\n}\nhtml body #life-controls .opt {\n    min-width: 88px; width: auto; min-height: 34px; padding: 5px 10px;\n    border: 1px solid #8886; border-radius: 8px; font-size: 13px;\n}\n@media (max-width: 700px) {\n    html body .buyable { width: 200px; }\n    html body .opt { min-width: 110px; }\n    #life-controls { right: 6px; bottom: 6px; }\n}\n";
-    document.head.appendChild(style);
 /* Independent Simplified Chinese translation by somnis7. MIT licensed. */
 (function (root) {
     'use strict';
@@ -3199,12 +3196,10 @@
         .sort((a, b) => b.length - a.length).map(escape).join('|') + ')\\b', 'g');
     let language = 'zh-CN';
     try { language = localStorage.getItem('life-translation-language') || language; } catch (_) {}
-    const textSizes = [0.9, 1, 1.12];
-    let textSize = 1;
-    try {
-        const stored = Number(localStorage.getItem('life-translation-text-size'));
-        if (textSizes.includes(stored)) textSize = stored;
-    } catch (_) {}
+    if (root.location) {
+        const requested = new URLSearchParams(root.location.search).get('lang');
+        if (requested === 'en' || requested === 'zh-CN') language = requested;
+    }
     const htmlCache = new Map();
     function translateTerms(text) {
         return text.replace(termPattern, (match, offset, source) => {
@@ -3295,24 +3290,11 @@
         }
         if (node.children) node.children.forEach(child => translateVNode(child, component));
     }
-    // Standard upgrades end in two line breaks followed by a price and a currency.
-    // Group those existing nodes so the footer can align across cards of different lengths.
-    function layoutUpgrade(vnode, component) {
-        const content = vnode?.children?.[0];
-        const children = content?.children;
-        if (!children) return;
-        const cost = children.findIndex(child => /^\s*Cost:/.test(child.text || ''));
-        if (cost < 2 || children[cost - 1].tag !== 'br' || children[cost - 2].tag !== 'br') return;
-        const footer = component.$createElement('span', { staticClass: 'life-card-cost' }, children.slice(cost));
-        content.data = Object.assign({}, content.data, { staticClass: 'life-upgrade-content' });
-        content.children = [...children.slice(0, cost - 2), footer];
-    }
     function installRender() {
         const render = this.$options.render;
         if (!render || render.lifeTranslated) return;
         function localizedRender() {
             const vnode = render.apply(this, arguments);
-            if (this.$options.name === 'upgrade') layoutUpgrade(vnode, this);
             translateVNode(vnode, this);
             return vnode;
         }
@@ -3339,63 +3321,19 @@
         htmlCache.clear();
         try { localStorage.setItem('life-translation-language', language); } catch (_) {}
         refreshTree(gameRoot());
-        if (typeof document !== 'undefined') updateControls();
-    }
-    function setTextSize(size) {
-        if (!textSizes.includes(size)) return;
-        textSize = size;
-        try { localStorage.setItem('life-translation-text-size', String(size)); } catch (_) {}
-        if (typeof document !== 'undefined') {
-            document.documentElement.style.setProperty('--life-text-scale', size);
-            const button = document.getElementById('life-text-size');
-            if (button) button.textContent = language === 'zh-CN'
-                ? '字号：' + ({ 0.9: '紧凑', 1: '标准', 1.12: '大' })[size]
-                : 'Text: ' + ({ 0.9: 'Small', 1: 'Normal', 1.12: 'Large' })[size];
-        }
+        if (typeof document !== 'undefined') document.documentElement.lang = language;
     }
     root.LifeI18n = {
-        translate, translateHTML, translateVNode, setLanguage, setTextSize,
+        translate, translateHTML, translateVNode, setLanguage,
         get language() { return language; },
-        get textSize() { return textSize; },
         getMissing: () => Array.from(missing).sort(),
     };
-    function updateControls() {
-        document.documentElement.lang = language === 'zh-CN' ? 'zh-CN' : 'en';
-        const button = document.getElementById('life-language');
-        button.textContent = language === 'zh-CN' ? 'English' : '简体中文';
-        button.setAttribute('aria-label', language === 'zh-CN' ? 'Switch to English' : '切换为简体中文');
-        document.getElementById('life-controls').setAttribute('aria-label', language === 'zh-CN' ? '显示设置' : 'Display settings');
-        setTextSize(textSize);
-    }
-    function mountControls() {
-        if (document.getElementById('life-controls')) return;
-        if (!document.querySelector('meta[name="viewport"]')) {
-            const viewport = document.createElement('meta');
-            viewport.name = 'viewport';
-            viewport.content = 'width=device-width, initial-scale=1';
-            document.head.appendChild(viewport);
-        }
-        const toolbar = document.createElement('div');
-        toolbar.id = 'life-controls';
-        toolbar.setAttribute('role', 'group');
-        const sizeButton = document.createElement('button');
-        sizeButton.id = 'life-text-size';
-        sizeButton.className = 'opt';
-        sizeButton.addEventListener('click', () => setTextSize(textSizes[(textSizes.indexOf(textSize) + 1) % textSizes.length]));
-        toolbar.appendChild(sizeButton);
-        const button = document.createElement('button');
-        button.id = 'life-language';
-        button.className = 'opt';
-        button.addEventListener('click', () => setLanguage(language === 'zh-CN' ? 'en' : 'zh-CN'));
-        toolbar.appendChild(button);
-        document.body.appendChild(toolbar);
-        updateControls();
-        // A userscript can be installed after the game's first Vue mount.
-        refreshTree(gameRoot());
-    }
     if (typeof document !== 'undefined') {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountControls, { once: true });
-        else mountControls();
+        document.documentElement.lang = language;
+        // Userscripts can be installed after Vue has mounted.
+        const refresh = () => refreshTree(gameRoot());
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh, { once: true });
+        else refresh();
     }
 })(typeof window === 'undefined' ? globalThis : window);
 
