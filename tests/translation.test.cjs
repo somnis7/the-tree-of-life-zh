@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
-const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const page = fs.readFileSync(path.join(root, 'classic.html'), 'utf8');
 const scripts = Array.from(page.matchAll(/<script\s+src="(js\/i18n\/[^"]+\.js)"/g),
     ([, src]) => new vm.Script(fs.readFileSync(path.join(root, src), 'utf8'), { filename: src }));
 

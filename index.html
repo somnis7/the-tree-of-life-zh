@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
 
 <head>
+	<base href="./next/">
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="生命树 The Tree of Life 的独立简体中文翻译，原作者 pg132，汉化 somnis7。">
-	<title>生命树 · 独立汉化</title>
+	<title>The Tree of Life — Chemistry Continued</title>
 
 	<link rel="stylesheet" type="text/css" href="css/system-style.css" />
 	<link rel="stylesheet" type="text/css" href="css/bars.css" />
@@ -16,39 +14,23 @@
 	<link rel="stylesheet" type="text/css" href="css/popup.css" />
 	<link rel="stylesheet" type="text/css" href="css/tree-node.css" />
 
-	<link rel="stylesheet" href="css/translation.css">
+	
 
 	<script src="js/vueFile.js"></script>
-	<script src="js/i18n/zh-CN.js"></script>
-	<script src="js/i18n/progression.js"></script>
-	<script src="js/i18n/molecular.js"></script>
-	<script src="js/i18n/organs.js"></script>
-	<script src="js/i18n/organ-milestones.js"></script>
-	<script src="js/i18n/kidneys.js"></script>
-	<script src="js/i18n/lungs.js"></script>
-	<script src="js/i18n/intestine.js"></script>
-	<script src="js/i18n/animals.js"></script>
-	<script src="js/i18n/chromosomes-nuclei.js"></script>
-	<script src="js/i18n/species.js"></script>
-	<script src="js/i18n/evolution-tokens.js"></script>
-	<script src="js/i18n/plants.js"></script>
-	<script src="js/i18n/continuation.js"></script>
-	<script src="js/i18n/runtime.js"></script>
 	<script src="js/technical/break_eternity.js"></script>
 
 	<script src="js/technical/layerSupport.js"></script>
 	<script src="js/achievements.js"></script>
 	<script src="js/utils/gamblingSupport.js"></script>
 	<script src="js/utils/hotkeySupport.js"></script>
-	<script src="js/utils/mathSupport.js"></script>
+	<script src="js/utils/mathSupport.js?v=2.071.2-table.1"></script>
 	<script src="js/utils/gemSupport.js"></script>
 	<script src="js/utils/formulaDisplaySupport.js"></script>
 	<script src="js/utils/taxonomySupport.js"></script>
-	<script src="js/utils/tokenSupport.js"></script>
+	<script src="js/utils/tokenSupport.js?v=2.071.2-table.1"></script>
 	<script src="js/utils/standardModelSupport.js"></script>
 	<script src="js/versions.js"></script>
-	<script src="js/mod.js"></script>
-	<script src="js/technical/loader.js"></script>
+	<script src="js/mod.js?v=2.071.2-table.1"></script>
 
 	<script src="js/technical/temp.js"></script>
 	<script src="js/technical/displays.js"></script>
@@ -56,21 +38,23 @@
 	<script src="js/game.js"></script>
 	<script src="js/utils.js"></script>
 	<script src="js/utils/easyAccess.js"></script>
-	<script src="js/technical/systemComponents.js"></script>
+	<script src="js/technical/systemComponents.js?v=2.071.2-table.1"></script>
 	<script src="js/technical/customSaves.js"></script>
-	<script src="js/components.js"></script>
+	<script src="js/components.js?v=2.071.2-table.1"></script>
 	<script src="js/technical/canvas.js"></script>
 	<script src="js/technical/particleSystem.js"></script>
 	<script src="js/utils/NumberFormating.js"></script>
 	<script src="js/utils/options.js"></script>
-	<script src="js/utils/save.js"></script>
+	<script src="js/utils/save.js?v=2.071.2-table.1"></script>
 	<script src="js/utils/themes.js"></script>
 	<script src="js/utils/wordList.js"></script>
 
+<link rel="stylesheet" href="css/unlockHints.css?v=2.071.2-table.1">
+<script src="../continuation.user.js"></script>
 </head>
 
 
-<body onload="load()" onmousemove="updateMouse(event)">
+<body onload="loadContinuation()" onmousemove="updateMouse(event)">
 	<div id="app">
 		<canvas id="treeCanvas" class="canvas" v-if="!(tmp.gameEnded && !player.keepGoing)"></canvas>
 
@@ -169,4 +153,5 @@
 
 	</div>
 </body>
-</html>
+<script src="js/technical/loader.js?v=2.071.2-table.1"></script>
+<script src="js/continuationBoot.js?v=2.071.2-table.1"></script>

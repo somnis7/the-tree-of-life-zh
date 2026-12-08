@@ -2,7 +2,8 @@
 
 - 原游戏：The Tree of Life，作者 **pg132**。
 - 原始仓库：https://github.com/pg132/The-Modding-Tree/tree/evolution
-- 本项目基于正式版本 **2.068**，原始提交 `a284819510857e1bfd82ab6dd6062a76036541dd`。
+- 经典版基于正式版本 **2.068**，原始提交 `a284819510857e1bfd82ab6dd6062a76036541dd`。
+- 首页采用 tzh391 维护的 **Chemistry Continued 2.071.2**。[续篇发布源码](https://github.com/tzh391/The-Modding-Tree/tree/01773cec2ed3ce22a3eafaed30d65920aa30837b/next)
 - 游戏引擎：The Modding Tree，作者 **Acamaeda**，许可见 [LICENSE](LICENSE)。
 - 上游基础项目：The Prestige Tree，署名及许可见 [Prestige-tree-license](Prestige-tree-license)。
 - 独立中文翻译与翻译运行层：**somnis7**，许可见 [TRANSLATION-LICENSE](TRANSLATION-LICENSE)。

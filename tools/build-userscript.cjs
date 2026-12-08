@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
-const files = Array.from(read('index.html').matchAll(/<script src="(js\/i18n\/[^"]+)"><\/script>/g), match => match[1]);
+const files = Array.from(read('classic.html').matchAll(/<script src="(js\/i18n\/[^"]+)"><\/script>/g), match => match[1]);
 const header = `// ==UserScript==
 // @name         生命树续篇 · 简体中文
 // @namespace    https://github.com/somnis7/the-tree-of-life-zh
