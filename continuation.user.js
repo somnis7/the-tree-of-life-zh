@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         生命树续篇 · 简体中文
 // @namespace    https://github.com/somnis7/the-tree-of-life-zh
-// @version      2026.12.08.1
+// @version      2026.12.08.2
 // @description  The Tree of Life — Chemistry Continued 普通模式汉化至植物阶段
 // @match        https://tzh391.github.io/The-Modding-Tree/next/*
 // @run-at       document-end
@@ -13,7 +13,7 @@
     'use strict';
     if (window.LifeI18n) return;
     const style = document.createElement('style');
-    style.textContent = "/* System fonts work offline; tabular figures keep changing numbers aligned. */\n:root { --life-text-scale: 1; }\nhtml body, html body * {\n    font-family: \"Segoe UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif;\n    font-weight: 400;\n    font-variant-numeric: tabular-nums;\n}\nhtml body { font-size: calc(15px * var(--life-text-scale)); line-height: 1.65; }\nhtml body h1, html body h2, html body h3, html body b, html body strong { font-weight: 650; }\nhtml body button { font-weight: 500; }\nhtml body button b, html body button strong { font-weight: 600; }\nhtml body code, html body pre { font-family: \"Cascadia Code\", Consolas, \"Microsoft YaHei\", monospace; }\nhtml body .buyable {\n    box-sizing: border-box; width: 220px; height: auto; min-height: 250px;\n    padding: 16px 12px; border-radius: 18px;\n    font-size: calc(13px * var(--life-text-scale)); line-height: 1.65;\n    color: #242020; vertical-align: top; overflow-wrap: anywhere;\n}\nhtml body .buyable h2 { font-size: 1.08em; }\nhtml body .buyable h3 { font-size: 1.12em; }\nhtml body .buyable b { font-weight: 500; }\nhtml body .upg {\n    box-sizing: border-box; width: 132px; min-height: 154px; padding: 10px 8px;\n    border-radius: 14px; font-size: calc(12px * var(--life-text-scale)); line-height: 1.6;\n    color: #242020; overflow-wrap: anywhere; vertical-align: top;\n}\nhtml body .upg h3 { font-size: 1.1em; }\nhtml body .tile {\n    box-sizing: border-box;\n    width: 82px;\n    height: auto;\n    min-height: 142px;\n    padding: 8px 5px;\n    border-radius: 11px;\n    font-size: calc(11.5px * var(--life-text-scale));\n    line-height: 1.5;\n    color: #171723;\n    overflow-wrap: anywhere;\n}\nhtml body .tile h3 { font-size: 1.05em; }\nhtml body .tile.can:hover { transform: translateY(-1px); }\nhtml body .milestone, html body .milestoneDone {\n    box-sizing: border-box; height: auto; min-height: 84px; padding: 12px 14px;\n    font-size: calc(14px * var(--life-text-scale)); line-height: 1.65; color: #202820;\n}\nhtml body .challenge {\n    box-sizing: border-box; width: 310px; height: auto; min-height: 330px;\n    padding: 18px 16px; border-radius: 18px;\n    font-size: calc(14px * var(--life-text-scale)); line-height: 1.7;\n    color: #292323; overflow-wrap: anywhere;\n}\nhtml body .tabButton { font-size: calc(16px * var(--life-text-scale)); line-height: 1.5; padding: 7px 14px; }\nhtml body .opt {\n    box-sizing: border-box; min-width: 126px; height: auto; min-height: 86px;\n    padding: 10px; border-radius: 15px;\n    font-size: calc(14px * var(--life-text-scale)); line-height: 1.6; color: #303030;\n}\nhtml body .longUpg {\n    min-width: 150px; height: auto; min-height: 52px; padding: 8px 12px;\n    border-radius: 14px; font-size: calc(13px * var(--life-text-scale)); line-height: 1.5;\n}\nhtml body .buyable.can:hover, html body .upg.can:hover { transform: translateY(-2px); }\nhtml body .buyable.bought:hover, html body .upg.bought:hover { transform: none; }\nhtml body .link { -webkit-text-stroke-width: 0; font-weight: 500; }\n#life-controls {\n    position: fixed; right: 12px; bottom: 12px; z-index: 10000;\n    display: flex; align-items: center; gap: 6px; padding: 5px;\n    border: 1px solid #7776; border-radius: 13px; background: #171717e8;\n}\nhtml body #life-controls .opt {\n    min-width: 88px; width: auto; min-height: 34px; padding: 5px 10px;\n    border: 1px solid #8886; border-radius: 8px; font-size: 13px;\n}\n@media (max-width: 700px) {\n    html body .buyable { width: 200px; }\n    html body .opt { min-width: 110px; }\n    #life-controls { right: 6px; bottom: 6px; }\n}\n";
+    style.textContent = "/* System fonts work offline; tabular figures keep changing numbers aligned. */\n:root {\n    --life-text-scale: 1;\n    --life-card-type: max(13px, calc(14.5px * var(--life-text-scale)));\n    --life-card-width: min(44vw, calc(180px * var(--life-text-scale)));\n}\nhtml body, html body * {\n    font-family: \"Segoe UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", sans-serif;\n    font-weight: 400;\n    font-variant-numeric: tabular-nums;\n}\nhtml body { font-size: calc(15px * var(--life-text-scale)); line-height: 1.65; }\nhtml body h1, html body h2, html body h3, html body b, html body strong { font-weight: 650; }\nhtml body button { font-weight: 500; }\nhtml body button b, html body button strong { font-weight: 600; }\nhtml body code, html body pre { font-family: \"Cascadia Code\", Consolas, \"Microsoft YaHei\", monospace; }\nhtml body .buyable {\n    box-sizing: border-box; width: 220px; height: auto; min-height: 250px;\n    padding: 16px 12px; border-radius: 18px;\n    font-size: calc(13px * var(--life-text-scale)); line-height: 1.65;\n    color: #242020; vertical-align: top; overflow-wrap: anywhere;\n}\nhtml body .buyable h2 { font-size: 1.08em; }\nhtml body .buyable h3 { font-size: 1.12em; }\nhtml body .buyable b { font-weight: 500; }\nhtml body .upg {\n    box-sizing: border-box; width: 132px; min-height: 154px; padding: 10px 8px;\n    border-radius: 14px; font-size: calc(12px * var(--life-text-scale)); line-height: 1.6;\n    color: #242020; overflow-wrap: anywhere; vertical-align: top;\n}\nhtml body .upg h3 { font-size: 1.1em; }\nhtml body button.upg[id^=\"upgrade-\"],\nhtml body button.buyable[id^=\"buyable-\"] {\n    width: var(--life-card-width) !important;\n    height: auto !important;\n    min-height: 9.4em;\n    max-width: 100%;\n    padding: .72em .82em;\n    font-size: var(--life-card-type) !important;\n    line-height: 1.48;\n    color: #171917;\n    word-break: normal;\n    overflow-wrap: anywhere;\n    line-break: strict;\n    transition-property: background-color, border-color, box-shadow, transform;\n}\nhtml body button.buyable[id^=\"buyable-\"] {\n    width: min(82vw, calc(215px * var(--life-text-scale))) !important;\n    min-height: 10.5em;\n}\nhtml body button:is(.upg, .buyable).can,\nhtml body button.story-title {\n    background-image: linear-gradient(#ffffff85, #ffffff85);\n}\nhtml body button.upg:has(> .life-upgrade-content) { display: flex; align-items: stretch; }\n.life-upgrade-content {\n    display: flex;\n    flex-direction: column;\n    gap: .32em;\n    width: 100%;\n    min-width: 0;\n    margin: 0;\n}\n.life-upgrade-content > span,\n.life-upgrade-content h3 {\n    margin: 0;\n    text-align: start;\n}\n.life-upgrade-content > span > br:first-child,\n.life-upgrade-content h3 + br,\nhtml body button.buyable h2 + br { display: none; }\nhtml body .life-upgrade-content h3,\nhtml body button.buyable h2 {\n    display: block;\n    font-size: 1.16em;\n    line-height: 1.35;\n    color: inherit;\n}\nhtml body .life-upgrade-content h3 bdi { font-weight: inherit; }\n/* Older descriptions shrink an entire sentence inline to fit the original fixed button. */\n.life-upgrade-content > span > :is(bdi, span)[style*=\"font-size\"],\nbutton.buyable > span[style*=\"pre-line\"] > :is(bdi, span)[style*=\"font-size\"] {\n    font-size: inherit !important;\n}\n.life-upgrade-content > .life-card-cost {\n    margin-block-start: auto;\n    padding-block-start: .4em;\n    border-block-start: 1px solid #15191540;\n    font-weight: 600;\n}\nhtml body button.buyable[id^=\"buyable-\"] > span:has(> h2),\nhtml body button.buyable[id^=\"buyable-\"] > span[style*=\"pre-line\"] {\n    display: block;\n    text-align: start;\n}\nhtml body button.buyable[id^=\"buyable-\"] h2 { margin-bottom: .4em; text-align: start; }\n/* Conventional upgrade tables have a Vue wrapper for each column, including locked slots. */\n.upgRow:has(> div > .upgAlign :is(button.upg, button.buyable)) {\n    align-items: stretch;\n    gap: 8px;\n    padding-block: 4px;\n}\n.upgRow:has(> div > .upgAlign :is(button.upg, button.buyable)) > div:not(:has(> .upgAlign)) { display: none; }\n.upgRow > div:has(> .upgAlign :is(button.upg, button.buyable)),\n.upgRow > div > .upgAlign:has(:is(button.upg, button.buyable)) {\n    display: flex;\n    max-width: 100%;\n    margin: 0 !important;\n}\n.upgRow > div > .upgAlign > button.upg,\n.upgRow > div > .upgAlign > div:has(> button.buyable),\n.upgRow > div > .upgAlign > div > button.buyable { margin: 0; }\nhtml body .story { box-sizing: border-box; }\nhtml body .story-title { font-size: max(17px, 1.15em); padding: .22em .6em .25em .3em; }\nhtml body .story-text {\n    padding: .8em 1em 1em;\n    text-align: start;\n    line-height: 1.72;\n    overflow-wrap: anywhere;\n}\nhtml body .story-text > span { text-align: inherit; }\nhtml body .story-text h1 > bdi[style*=\"#cc0033\" i] { color: #ff7596 !important; }\nhtml body :is(.col.right, .fullWidth):has(.story, .upg, .buyable) {\n    box-sizing: border-box;\n    padding-bottom: 66px;\n}\nhtml body .tile {\n    box-sizing: border-box;\n    width: 82px;\n    height: auto;\n    min-height: 142px;\n    padding: 8px 5px;\n    border-radius: 11px;\n    font-size: calc(11.5px * var(--life-text-scale));\n    line-height: 1.5;\n    color: #171723;\n    overflow-wrap: anywhere;\n}\nhtml body .tile h3 { font-size: 1.05em; }\nhtml body .tile.can:hover { transform: translateY(-1px); }\nhtml body .milestone, html body .milestoneDone {\n    box-sizing: border-box; height: auto; min-height: 84px; padding: 12px 14px;\n    font-size: calc(14px * var(--life-text-scale)); line-height: 1.65; color: #202820;\n}\nhtml body .challenge {\n    box-sizing: border-box; width: 310px; height: auto; min-height: 330px;\n    padding: 18px 16px; border-radius: 18px;\n    font-size: calc(14px * var(--life-text-scale)); line-height: 1.7;\n    color: #292323; overflow-wrap: anywhere;\n}\nhtml body .tabButton { font-size: calc(16px * var(--life-text-scale)); line-height: 1.5; padding: 7px 14px; }\nhtml body .opt {\n    box-sizing: border-box; min-width: 126px; height: auto; min-height: 86px;\n    padding: 10px; border-radius: 15px;\n    font-size: calc(14px * var(--life-text-scale)); line-height: 1.6; color: #303030;\n}\nhtml body .longUpg {\n    min-width: 150px; height: auto; min-height: 52px; padding: 8px 12px;\n    border-radius: 14px; font-size: calc(13px * var(--life-text-scale)); line-height: 1.5;\n}\nhtml body .buyable.can:hover, html body .upg.can:hover { transform: translateY(-2px); }\nhtml body .buyable.bought:hover, html body .upg.bought:hover { transform: none; }\nhtml body .link { -webkit-text-stroke-width: 0; font-weight: 500; }\n#life-controls {\n    position: fixed; right: 12px; bottom: 12px; z-index: 10000;\n    display: flex; align-items: center; gap: 6px; padding: 5px;\n    border: 1px solid #7776; border-radius: 13px; background: #171717e8;\n}\nhtml body #life-controls .opt {\n    min-width: 88px; width: auto; min-height: 34px; padding: 5px 10px;\n    border: 1px solid #8886; border-radius: 8px; font-size: 13px;\n}\n@media (max-width: 700px) {\n    html body .buyable { width: 200px; }\n    html body .opt { min-width: 110px; }\n    #life-controls { right: 6px; bottom: 6px; }\n}\n";
     document.head.appendChild(style);
 /* Independent Simplified Chinese translation by somnis7. MIT licensed. */
 (function (root) {
@@ -2068,12 +2068,1123 @@
             'completions of': '完成次数：', 'effect of Gem': '宝石效果：',
             ' and ': ' 且 ', ' or ': ' 或 ', 'best': '历史最高', 'total': '累计',
         };
-        const description = condition.replace(/ and | or |\b(more than|at least|less than|at most|exactly|purchase|unlock|complete|milestones?|resets|upgrades purchased|levels of|completions of|effect of Gem|best|total)\b/g, word => labels[word]);
+        // Milestone requirements use lowercase resource names even when their layer
+        // is capitalized. Keep the amount intact, including large-number notation.
+        const description = condition
+            .replace(/\b([\d.,eE+^-]+) total tokens\b/gi, '累计获得 $1 枚代币')
+            .replace(/\bTokens? milestone (\d+)\b/gi, '达成代币里程碑 $1')
+            .replace(/ and | or |\b(more than|at least|less than|at most|exactly|purchase|unlock|complete|milestones?|resets|upgrades purchased|levels of|completions of|effect of Gem|best|total)\b/g, word => labels[word])
+            .replace(/(购买|解锁|完成) /g, '$1').replace(/ ?\(/g, '（').replace(/\)/g, '）');
         return '下一项' + (kind === 'upgrade' ? '升级' : '购买项') + (elsewhere ? '（其他分区）' : '')
-            + '：' + root.LifeI18n.translate(title) + '。解锁条件：' + description;
+            + '：' + root.LifeI18n.translate(title) + '。解锁条件：' + (
+                condition.startsWith('(') && condition.endsWith(')') ? description.slice(1, -1) : description
+            );
     }
     zh.rules.unshift(
         [/^Next (upgrade|buyable)( in another section)?: (.+?) — unlocks after (.+)\.$/, unlockHint]
+    );
+})(typeof window === 'undefined' ? globalThis : window);
+
+/* Hydrogen, deuterium and the H₂ branch. Translate only displayed text. */
+(function (root) {
+    'use strict';
+    const dict = root.LIFE_ZH;
+    const resources = { Hydrogen: '氢', Deuterium: '氘', 'Atomic Hydrogen': '氢分子' };
+    Object.assign(dict.terms, resources, { tokens: '代币' });
+    Object.assign(dict.exact, resources, {
+        'Introduction': '新手指南',
+        'Welcome to TREE OF LIFE!': '欢迎来到《生命树》！',
+        'There are six pieces of information you should be aware of:': '开始前，先了解这六件事。',
+        'First, this game has (currently) three modes, Easy, Hard, and Extreme, each having a different effect. To access and select modes go to the info tab (the blue i in the top left corner) and click "Show mod selection tab", though it is recommended to play normal mode first.': '一、初次游玩建议选普通模式。另外还有简单、困难和极限三种模式，各有不同的规则。点击左上角蓝色的 i 打开说明，再点击“显示模式选择”即可切换。',
+        'Second, the game is balanced around 60 to 250 second waits (at most), so if you find yourself waiting longer than that for seemingly no reward, try something else!': '二、游戏通常只需要等 60 到 250 秒。如果等得更久仍没有进展，可以试试别的升级或玩法。',
+        'Third, there is a save bank. View it by going to the info tab and clicking "Show built in saves" and scrolling down.': '三、游戏内置了不同进度的存档。在说明页点击“显示内置存档”，再向下滚动即可查看。',
+        'Fourth, this game is designed to be played on a computer on Google Chrome. If this does not apply to you there might be some bugs or other issues you run into.': '四、游戏以电脑版 Google Chrome 为开发环境。使用其他浏览器或设备时，可能会遇到兼容问题。',
+        'Fifth, there are ways to force toggle shift and control for seeing various details in the info tab.': '五、按住 Shift 或 Ctrl 可以查看更多细节。也可以在说明页锁定这两个键的按下状态。',
+        'Finally, you can click and drag to buy lots of upgrades at once!': '六、按住鼠标划过多个升级按钮，即可连续购买。',
+        'Show mod selection tab': '显示模式选择',
+        'Hide mod selection tab': '隐藏模式选择',
+        'Show mode selection tab': '显示模式选择',
+        'Hide mode selection tab': '隐藏模式选择',
+        'ln([best Hydrogen]) multiplies Life Point gain': '生命点产量乘以 ln(氢的历史最高量)',
+        'ln([best Hydrogen]) multiplies Life Point gain and unlock the Labratory': '生命点产量乘以 ln(氢的历史最高量)，并解锁实验室',
+        'Each upgrade adds 1 to the Hydrogen gain formula maximum': '每项氢层升级使氢的基础产量上限增加 1',
+        '1+Achievements multiplies Hydrogen gain': '氢产量乘以（成就数 + 1）',
+        'Raise Hydrogen I to ln([Hydrogen upgrades]': '氢 I 的效果取 ln(氢层升级数) 次方',
+        'Raise Hydrogen I to ln([Hydrogen upgrades] and unlock the Laboratory': '氢 I 的效果取 ln(氢层升级数) 次方，并解锁实验室',
+        // Isotope and molecule symbols span sup/sub elements in the original.
+        'Unlock Deuterium (': '解锁氘（',
+        'H) and Atomic Hydrogen (H': 'H）和氢分子（H',
+        ') upgrades, but buying one vastly increases the price of and hides the other': '）升级。选定一条路线后，另一条会暂时隐藏，价格大幅上涨。',
+        'Search through your Hydrogen to find the special .02% -- Deuterium': '每秒从现有的氢中提取 0.02% 作为氘',
+        'ln(ln(10+[best Deuterium])) multiplies Life Point and Hydrogen gain': '生命点与氢的产量乘以 ln(ln(10 + 氘的历史最高量))',
+        'ln([best Deuterium]) multiplies Deuterium gain': '氘产量乘以 ln(氘的历史最高量)',
+        'Raise Deuterium II to the number of upgrades in this row': '氘 II 的效果以本行已购升级数为指数',
+        'Each upgrade raises Life Point gain ^1.01': '每项氢层升级使生命点产量取一次 1.01 次方',
+        'Wait for your Hydrogen to cool and bond at a brisk .1% rate': '每秒有 0.1% 的氢冷却并结合成氢分子',
+        'Upgrades in this row ^ .8 raise Hydrogen III effect': '氢 III 的效果以（本行已购升级数）的 0.8 次方为指数',
+        'Make the ln in Hydrogen I a log2': '氢 I 的自然对数改为以 2 为底',
+        'Hydrogen III affects Life Points': '氢 III 的倍率也加成生命点产量',
+        'You lose .12% less Hydrogen per second': '氢每秒的损耗率降低 0.12 个百分点',
+        'ln(3+[Atomic Hydrogen])^': '获得 ln(3 + 氢分子数)^',
+        'multiplies Deuterium gain': '倍的氘产量',
+        'ln(3+[Deuterium])^': '获得 ln(3 + 氘量)^',
+        'multiplies Atomic Hydrogen gain': '倍的氢分子产量',
+        'Double Hydrogen II and make the ln in Hydrogen IV a log2': '氢 II 的效果翻倍，氢 IV 的对数改为以 2 为底',
+        'Unlock a minigame to increase': '解锁小游戏以提高',
+        ', but square Hydrogen X cost': '，同时将氢 X 的价格平方',
+        ', but square Hydrogen IX cost': '，同时将氢 IX 的价格平方',
+        'Both minigames always tick, autobuy a B buyable once per second, and gain 1e5x A Points': '两个小游戏持续运行。每秒自动购买一项 B 升级，A 点数产量变为 10 万倍',
+        'Autobuy A buyables and autobuy 10x as fast, remove the softcap for B buyables, and add 1 to Violet base': '自动购买 A 升级，自动购买速度变为 10 倍。移除 B 升级的软上限，紫色底数加 1',
+        'Autobuy A buyables and autobuy 10x as fast, add 1 to Violet base, and unlock a Hydrogen Science buyable': '自动购买 A 升级，自动购买速度变为 10 倍。紫色底数加 1，并解锁一项氢科学购买项',
+        'ln(White) multiplies White effect': '白色效果乘以 ln(白色数量)',
+        '^.5 in the color production formula becomes ^.52': '颜色产量公式的指数从 0.5 提升至 0.52',
+        "^.5 in the color production formula becomes ^.52 and remove 6 Decaseconds' base cost": '颜色产量公式的指数从 0.5 提升至 0.52，并移除“60 秒”的基础花费',
+        '^.52 in the A production formula becomes ^.524 and unlock Carbon (C) and Oxygen (O)': 'A 产量指数从 0.52 提升至 0.524，并解锁碳（C）和氧（O）',
+        '^.52 in the A production formula becomes ^.57 and unlock Carbon (C) and Oxygen (O)': 'A 产量指数从 0.52 提升至 0.57，并解锁碳（C）和氧（O）',
+        'Per upgrade multiply Life Points by Carbon': '每项氢层升级使生命点产量乘一次当前碳量',
+        'Oxygen IV affects Carbon gain and double autobuyer speed': '氧 IV 的效果也加成碳产量，自动购买速度翻倍',
+        'sqrt(log10(Life Points)) multiplies Carbon and Oxygen gain': '碳和氧的产量乘以 √log₁₀(生命点)',
+        'Square the ln(x) term in White and add a log10(x) term to Green': '将白色公式中的 ln(x) 平方，绿色公式增加一项 log₁₀(x)',
+        'Unlock tokens': '解锁代币',
+        'Unlock tokens and a Oxygen Science upgrade': '解锁代币和一项氧科学升级',
+        'Requires token Upgrade 71': '需要代币升级 71',
+        'Requires token Upgrade 72': '需要代币升级 72',
+        'Hold shift for effect': '按住 Shift 查看效果',
+        'Gain 10x coins and min(5, log10(coins + 10)) multiplies Oxygen per upgrade': '硬币产量变为 10 倍。每项氢层升级使氧产量乘以 log₁₀(硬币 + 10)，每项最高 5 倍',
+        'Gain 10x coins and max(5, log10(coins)) multiplies Oxygen per upgrade': '硬币产量变为 10 倍。每项氢层升级使氧产量乘以 log₁₀(硬币)，每项最低 1 倍、最高 5 倍',
+        'ln(Carbon) multiplies Near-ultraviolet base': '近紫外线底数乘以 ln(碳量 + 10)',
+        'Add .01 to Constant base and you can buy all 3 row 7 coin upgrades': '常数底数增加 0.01，硬币第 7 行的三项升级都可购买',
+        'Square Oxygen I and remove the -9': '氧 I 的效果平方，并移除公式中的 −9',
+        'Change token buyable costs from ceiling to rounding': '代币购买项的花费改为四舍五入',
+        'Square Oxygen IV but you lose 50 times more Carbon and Oxygen per second': '氧 IV 的效果平方，碳和氧的每秒损耗变为 50 倍',
+        'Per token per upgrade multiply Microwave base by 1.01': '每枚代币使每项氢层升级将微波底数乘以 1.01',
+        'Raise token buyable costs ^.9 (ceilinged)': '代币购买项的花费取 0.9 次方，再向上取整',
+        'Change token buyable exponent to .8': '代币购买项的花费指数降至 0.8',
+        'Change token buyable exponent to .7': '代币购买项的花费指数降至 0.7',
+        '[Hydrogen upgrades]': '氢层升级数',
+        '[Hydrogen upgrades]*2': '氢层升级数 × 2',
+        '1+[Achievements]': '1 + 成就数',
+        'ln([Hydrogen upgrades]': 'ln(氢层升级数)',
+        'log2([Hydrogen upgrades]': 'log₂(氢层升级数)',
+        'ln(ln(10+[best Deuterium]))': 'ln(ln(10 + 氘的历史最高量))',
+        '(ln(ln(10+[best Deuterium])))^[this row upgrades]': '(ln(ln(10 + 氘的历史最高量)))^本行已购升级数',
+        'ln(best Deuterium])': 'ln(氘的历史最高量)',
+        '1.01^[upgrades]': '1.01^氢层升级数',
+        '[this row upgrades] ^ .8': '本行已购升级数 ^ 0.8',
+        '[upgrades]': '升级数',
+        '1.5*[upgrades]': '1.5 × 升级数',
+        'sqrt(log10(Life Points))': '√log₁₀(生命点)',
+        'min(5, log10(coins + 10))': 'min(5, log₁₀(硬币 + 10))',
+        'min(5, log10(coins))': 'min(5, log₁₀(max(10, 硬币)))',
+        'ln(Carbon + 10)': 'ln(碳量 + 10)',
+        'Formula: .0002 * Hydrogen * [multipliers]': '产量公式：0.0002 × 氢量 × 总倍率',
+        'Formula: .001 * Hydrogen * [multipliers]': '产量公式：0.001 × 氢量 × 总倍率',
+        'Estimated time: Infinite Time': '按当前产量无法达到',
+    });
+    dict.rules.unshift(
+        [/^You are gaining (.+?) (Hydrogen|Deuterium|Atomic Hydrogen) per second$/, (_, value, name) => '每秒产生 ' + value + ' ' + resources[name]],
+        [/^You are losing (.+)% of your (Hydrogen|Deuterium|Atomic Hydrogen) per second$/, (_, rate, name) => '每秒损失现有' + resources[name] + '的 ' + rate + '%'],
+        [/^Your best (Hydrogen|Deuterium|Atomic Hydrogen) is (.+) and you are netting (.+) \1 per second$/, (_, name, best, net) => resources[name] + '的历史最高量为 ' + best + '，每秒净增 ' + net],
+        [/^Formula: min\((.+),ln\(points\)\)\*\[multipliers\]$/, '产量公式：min($1, ln(生命点)) × 总倍率'],
+        [/^(ln|log2)\(\[best Hydrogen\]\)$/, (_, fn) => (fn === 'ln' ? 'ln' : 'log₂') + '(氢的历史最高量)'],
+        [/^\((ln|log2)\(\[best Hydrogen\]\)\)\^\[Hydrogen IV effect\]$/, (_, fn) => '(' + (fn === 'ln' ? 'ln' : 'log₂') + '(氢的历史最高量))^(氢 IV 效果)'],
+        [/^\(1\+\[Achievements\]\)\^(.+)$/, '(1 + 成就数)^$1'],
+        [/^ln\(3\+\[(Atomic Hydrogen|Deuterium)\]\)\^(.+)$/, (_, name, power) => 'ln(3 + ' + resources[name] + '量)^' + power],
+        [/^Estimated time: (.+)$/, (_, time) => '预计还需 ' + time.replace(/([\d.]+)(µs|ms|[smhdy])\b/g, (_, n, unit) => n + ({'µs':' 微秒', ms:' 毫秒', s:' 秒', m:' 分', h:' 小时', d:' 天', y:' 年'})[unit])],
+    );
+})(typeof window === 'undefined' ? globalThis : window);
+
+/* Display text for the color wheel (A), B purchases and the symbol game (C). */
+(function (root) {
+    'use strict';
+    const dict = root.LIFE_ZH;
+    const colors = {Red:'红色', Orange:'橙色', Yellow:'黄色', White:'白色', Green:'绿色', Violet:'紫色', Indigo:'靛色', Blue:'蓝色'};
+    Object.assign(dict.terms, {
+        'A Points': 'A 点数', 'B Points': 'B 点数', 'B points': 'B 点数', 'C Points':'C 点数',
+        'Minigames completed': '已完成的小游戏', 'Minigames': '小游戏',
+    });
+    Object.assign(dict.exact, colors, {
+        'You need to be on this tab to keep this minigame ticking!': '停留在此页时，这个小游戏才会继续运行。',
+        'Each color produces the next color clockwise!': '每种颜色都会产生顺时针方向的下一种颜色。',
+        'Costs after 1000 are increased (x->x*log(x)/log(1000))': '原价 x 超过 1000 后，实际花费变为 x × log(x) / log(1000)。',
+        'Formula: amt': '颜色产量公式：数量',
+        'levels': '等级',
+        '*multipliers': ' × 总倍率',
+        '*log10(9+log10(10+B Points))*multipliers': ' × log₁₀(9 + log₁₀(10 + B 点数)) × 总倍率',
+        'A Point production is the product of': '每秒获得的 A 点数这样计算：',
+        '(1+[amounts])': '将每种颜色的数量各加 1，',
+        'over all colors minus 1': '再把结果相乘，最后减 1。',
+        'Amount': '数量',
+        'ln(10+[A Points])^x': 'ln(10 + A 点数)^x',
+        'log2(10+[A Points])^x': 'log₂(10 + A 点数)^x',
+        'log10([Life Points] + 10)^x': 'log₁₀(生命点 + 10)^x',
+        'log2([B Points] + 10)^x': 'log₂(B 点数 + 10)^x',
+        'ln(log8([B points]))^x': 'ln(log₈(B 点数))^x',
+        'ln(ln([B Points]))^x': 'ln(ln(B 点数))^x',
+        'Remove B13 and 1/n^2 base costs.': '移除 B13 和「1/n²」的基础花费。',
+        'Remove B11 and 13.6 eV base costs.': '移除 B11 和「13.6 eV」的基础花费。',
+        'Remove B12 base cost and double H Sci III.': '移除 B12 的基础花费，氢科学 III 的效果翻倍。',
+        'Per minigame milestone add 1 to H Sci buyable exponent divisors.': '每个小游戏里程碑使氢科学购买项的指数除数加 1。',
+        'Per milestone double Hydrogen Science gain.': '每个小游戏里程碑使氢科学产量翻倍。',
+        'Hydrogen multiplies B point gain.': 'B 点数产量乘以当前氢量。',
+        'Why Hydrogen?.': '为什么是氢？',
+        "Remove 1 Minute's base cost.": '移除「1 分钟」的基础花费。',
+        'Have not rolled this slot yet':'尚未摇出符号',
+        'Not unlocked yet':'尚未解锁',
+        'GAMBLE!':'摇一次',
+        'Toggle character display':'切换符号显示',
+        'Unlock a slot':'解锁转轮',
+        'You can only have 15 slots':'最多解锁 15 个转轮',
+        'Carbon Increase':'碳产量提升',
+        '(C Point gain 5 buyables)':'（C 点数增益 5 的等级）',
+        '(Semi-exponential effect)':'（半指数函数效果）',
+        'Each character has a given value, and the more of said character you get,':'每个符号都有自己的倍率。',
+        'the more powerful its value is.':'同一次摇出的相同符号越多，倍率越高。',
+        'Additionally, per set of suits squared, you gain 30x points.':'凑齐四种花色还有额外奖励：套数为 n 时，点数再乘以 30 的 n² 次方。',
+        'Finally, C point gain is the product of all above values time multipliers.':'将上述数值和额外倍率相乘，即为这次获得的 C 点数。',
+        'Cabbage':'卷心菜', 'Corn':'玉米', 'Cake':'蛋糕', 'Carrot':'胡萝卜', 'Cheese':'奶酪',
+        'Cream':'奶油', 'Coffee':'咖啡', 'Crab':'螃蟹', 'Chicken':'鸡肉', 'Cherry':'樱桃',
+        'Coconut':'椰子', 'Cod':'鳕鱼', 'Chocolate':'巧克力', 'Cupcake':'纸杯蛋糕', 'Crepe':'可丽饼',
+        'Catfish':'鲶鱼', 'Cranberry':'蔓越莓', 'Cookie':'曲奇', 'Crumble':'酥粒点心', 'Clam':'蛤蜊',
+        'Add one to all emoji bases per upgrade':'每项小游戏升级使所有表情符号的底数加 1',
+        'Warning! May cause lag if this tab is not active in your browser.':'将此页置于浏览器后台时，自动摇奖可能引起卡顿。',
+        'log10(C Points) multiplies Ultraviolet base and log10(Ultraviolet) multiplies C Point gain':'紫外线底数乘以 log₁₀(C 点数)，C 点数收益乘以 log₁₀(紫外线数量)',
+        'log10(Life Points) multiplies C Point gain and reduce Corn interval to 9':'C 点数收益乘以 log₁₀(生命点)，玉米的自动摇奖间隔缩至 9 秒',
+        'log10(B Points) multiplies C Point gain and reduce Corn interval to 8':'C 点数收益乘以 log₁₀(B 点数)，自动摇奖间隔缩至 8 秒',
+        'Add .1 to':'增加 0.1 至',
+        'increase 1 base and reduce Corn interval to 7':'强化 1 的底数，自动摇奖间隔缩至 7 秒',
+        'Autobuy C buyables, log10(Hydrogen) multiplies C point gain, and reduce Corn interval to 6':'自动购买 C 购买项，C 点数收益乘以 log₁₀(氢量)，自动摇奖间隔缩至 6 秒',
+        'Change the log10 to ln in C Point gain 4 and reduce Corn interval to 5':'C 点数增益 4 的 log₁₀ 改为 ln，自动摇奖间隔缩至 5 秒',
+        'Unlock a new symbol and add .05 to':'解锁新符号，并增加 0.05 至',
+        "Unlock a new symbol, remove C Point gain 4's base cost, and add .05 to":'解锁新符号，移除 C 点数增益 4 的基础花费，并增加 0.05 至',
+        'increase 1 base':'强化 1 的底数',
+        'Remove 🛑 and remove the +1 from Unlock a slot exponent base':'移除 🛑 符号，同时移除转轮花费公式指数底数中的 +1',
+        'Square suits base, triple 💰 base, and you can buy and keep row 7 and 8 coin upgrades':'四种花色的底数平方，💰 的底数变为 3 倍。可购买并保留硬币第 7、8 行升级',
+        'C Points ^.01 multiplies C point gain, but square root the character effect on C point gain':'C 点数收益乘以现有 C 点数的 0.01 次方，同时将符号带来的收益倍率开平方',
+        'Remove 📪 and reduce token buyable exponent to .6':'移除 📪 符号，代币购买项的花费指数降至 0.6',
+        'Remove 🌲, apply Cod again, and you can gamble every 3 seconds':'移除 🌲 符号，鳕鱼的效果再生效一次，每 3 秒可摇奖一次',
+        'Reduce the unlock a slot base to 50 and each upgrade multiplies C point gain by 50':'解锁转轮的花费底数降至 50，每项小游戏升级使 C 点数收益变为 50 倍',
+        "C Point gain 7's log10 becomes log2 and you can bulk C buyables 5x":'C 点数增益 7 的 log₁₀ 改为 log₂，C 购买项的批量购买数变为 5 倍',
+        'Unlock a slot exponent is 6, you can gamble every .1 seconds, and C Points multiply B points':'解锁转轮的指数上限为 6，每 0.1 秒可摇奖一次。B 点数产量乘以 C 点数',
+        'Each C Point gain 3 adds 1 to its base and you can gamble every tick (.05 seconds)':'C 点数增益 3 每升一级，自身底数加 1。每个游戏刻（0.05 秒）可摇奖一次',
+        'C Point gain 6 outer ln becomes log2 and you can bulk twice as much':'C 点数增益 6 最外层的 ln 改为 log₂，批量购买数翻倍',
+        'Unlock Nitrogen, a new layer, and C Points multiply A Points':'解锁氮层，A 点数产量乘以 C 点数',
+    });
+    const gains = {
+        'Atomic Hydrogen gain':'氢分子', 'A Point gain':'A 点数', Deuterium:'氘',
+        'Life Points':'生命点', Hydrogen:'氢', 'B Points gain':'B 点数',
+        'B Points and Hydrogen gain':'B 点数和氢', 'C Point':'C 点数', 'C Point gain':'C 点数', 'Carbon gain':'碳',
+    };
+    dict.rules.unshift(
+        [/^You are currently getting (.+) B Points per second$/, '每秒获得 $1 B 点数'],
+        [/^:\s*\*(.+) to (Atomic Hydrogen gain|A Point gain|Deuterium|Life Points|Hydrogen|B Points gain|B Points and Hydrogen gain|C Point|C Point gain|Carbon gain)$/, (_, mult, res) => '：' + gains[res] + '产量 × ' + mult],
+        [/^:\s*\+(.+) to (Red, Orange, and Yellow base|Violet base)$/, (_, add, base) => '：' + (base === 'Violet base' ? '紫色' : '红、橙、黄色') + '底数 + ' + add],
+        [/^:\s*\+(.+) to$/, '：+$1 →'],
+        [/^([-+0-9.,eEF^]+)\/sec$/, '$1/秒'],
+        [/^Remove (Blue|Yellow|Violet|Green)'s base cost and each \1 doubles Hydrogen Science gain\.$/, (_, color) => '移除' + colors[color] + '的基础花费。该颜色每升一级，氢科学产量翻倍。'],
+        [/^SLOT (\d+)$/, '转轮 $1'],
+        [/^C Point [Gg]ain (\d+)$/, 'C 点数增益 $1'],
+        [/^increase ([123])$/, '强化 $1'],
+        [/^(Time until next spin:|The next trigger is in) (.+?)(µs|ms|s)$/, (_, label, value, unit) => (label === 'Time until next spin:' ? '距下次摇奖：' : '距自动摇奖：') + value + ({'µs':' 微秒', ms:' 毫秒', s:' 秒'})[unit]],
+        [/^Automatically gamble if you have not gambled in the last (.+) seconds$/, '连续 $1 秒没有摇奖时会自动摇一次'],
+        [/^Multipliers: x(.+) C Point gain$/, 'C 点数的额外倍率：×$1'],
+        [/^(.*?)\s*gives (.+) times the points\.$/, '$1 的点数倍率：×$2'],
+        [/^The cheapest buyable \((\d+)\) costs (.+?)\. You have 0 points\.$/, '最便宜的是购买项 $1，需 $2 点。当前为 0 点。'],
+        [/^The cheapest buyable \((\d+)\) costs (.+?)\. You have (.+) times (more|less) points\.$/, (_, id, cost, ratio, side) => '最便宜的是购买项 ' + id + '，需 ' + cost + ' 点。' + (side === 'more' ? '现有点数是花费的 ' + ratio + ' 倍。' : '花费是现有点数的 ' + ratio + ' 倍。')],
+        [/^The cheapest buyable \((\d+)\) costs (.+)\.$/, '最便宜的是购买项 $1，需 $2 点。'],
+    );
+})(typeof window === 'undefined' ? globalThis : window);
+
+/* Text nodes emitted by the Carbon and Oxygen upgrade descriptions and rate displays. */
+(function (root) {
+    'use strict';
+    const zh = root.LIFE_ZH;
+    Object.assign(zh.exact, {
+        'Begin Production of Carbon, but vastly increase the cost of Oxygen I': '开始产生碳，同时大幅提高氧 I 的花费。',
+        '(log2(Life Points)/256-3)*multipliers': '(log2(生命点)/256−3) × 总倍率',
+        '*multipliers': '× 总倍率',
+        'Add to the A point exponent .126-.126/': 'A 点数的产量指数增加 0.126−0.126/',
+        '(1+cbrt([Carbon])/50)': '(1+∛碳量/50)',
+        'Add a ln(e+sqrt(x)/10) term to B32': 'B32 的公式增加一项 ln(e+√x/10)。',
+        "Add a ln(e+sqrt(x)/10) term to B32, double Carbon gain, and remove B22 and B23's base cost": 'B32 的公式增加一项 ln(e+√x/10)，碳产量翻倍，B22 与 B23 的基础花费降为零。',
+        "ln(Deuterium)/1000 multiplies Carbon and Indigo's ln becomes log2": '碳产量乘以 max(1, ln(氘)/1000)，靛色公式中的 ln 改为 log2。',
+        'Deuterium V multiplies and then exponentiates Carbon gain': '碳产量先乘以氘 V 的效果值，再取该值次方。',
+        'multiplies Carbon gain and X-Rays base and unlock coins': '作为碳产量与 X 射线底数的倍率，并解锁硬币。',
+        'cbrt(max(10h, seconds played)) multiplies Ultraviolet base and add .01 to Polynomial base': '紫外线底数乘以已游玩秒数的立方根（至少按 10 小时计），多项式函数底数增加 0.01。',
+        'cbrt(max(36000, seconds played))': '∛max(36000, 已游玩秒数)',
+        'cbrt(max(36000, seconds played))+1000': '∛max(36000, 已游玩秒数)+1000',
+        'Add .01 to Polynomial base and multiply Ultraviolet base by 17': '多项式函数底数增加 0.01，紫外线底数乘以 17。',
+        'Change token buyable cost scaling from exponential to linear': '代币购买项的花费改为线性增长。',
+        'Add 1000 to Carbon VII and halve the Double-exponential divider': '碳 VII 的倍率增加 1000，双指数函数的除数减半。',
+        'Halve the Double-exponential divider': '双指数函数的除数减半。',
+        'Halve the Double-exponential divider and add .01 to Polynomial base': '双指数函数的除数减半，多项式函数底数增加 0.01。',
+        'Square base Nitrogen gain': '氮的基础产量变为原来的平方。',
+        'Respecting addition log base is decreased by .2 for each upgrade in this row but it is initially 3': '「保持加法」的对数底数从 3 起算，本行每项升级使其降低 0.2。',
+        'Square addition is associative level effect and unlock a D buyable': '将「加法结合律」的等级效果平方，并解锁一项 D 购买项。',
+        'Square the ln(x) component in Quadratic': '将二次函数中的 ln(x) 项平方。',
+        'Add a ln(x) component to Constant': '常数的公式增加一项 ln(x)。',
+
+        'Begin Production of Oxygen, but vastly increase the cost of Carbon I': '开始产生氧，同时大幅提高碳 I 的花费。',
+        'Multiply oxygen gain by log10(Atomic Hydrogen)*': '氧产量乘以 log10(原子氢) ×',
+        'log10(Atomic Hydrogen)*': 'log10(原子氢) ×',
+        'Each upgrade raises B Point and Life Point gain ^1.02': '每项氧升级都使 B 点数与生命点产量各取一次 1.02 次方。',
+        'Each upgrade raises B Point and Life Point gain ^1.02 and unlock Oxygen Science': '每项氧升级都使 B 点数与生命点产量各取一次 1.02 次方，并解锁氧科学。',
+        '1.02^upgrades': '1.02^氧升级数',
+        'ln(Oxygen) multiplies Oxygen gain': '氧产量乘以 ln(氧量)。',
+        'Oxygen^upgrades multiplies Life Point gain and square Oxygen IV': '生命点产量乘以氧量的「氧升级数」次方，氧 IV 的效果平方。',
+        'min(1ee6, Oxygen) ^[upgrades]': 'min(1ee6, 氧量)^[氧升级数]',
+        'min(1ee6, Oxygen) ^([upgrades]+3)': 'min(1ee6, 氧量)^([氧升级数]+3)',
+        'Oxygen multiplies Hydrogen gain and Hydrogen multiplies B Point gain': '氢产量乘以氧量，B 点数产量乘以氢量。',
+        'Multiply Gamma Ray base by log10(Life Points) and double coin gain': '伽马射线底数乘以 log10(生命点+10)，硬币产量翻倍。',
+        'Multiply Near-ultraviolet base by log10(Life Points) and Infrared and Visible effects are raised to [tokens]^3': '近紫外线底数乘以 log10(生命点)，红外线与可见光的效果取「累计代币数³」次方。',
+        'Multiply Radio Wave base by log10(Life Points) and square it': '无线电波的底数乘以 max(1, ln(生命点))，随后平方。',
+        'Multiply and then exponentiate X-Ray base by the number of upgrades*pi': 'X 射线底数先乘以「氧升级数 × π」，再取该值次方。',
+        'You can bulk 10x A, B, and C buyables': 'A、B、C 购买项的批量购买数变为 10 倍。',
+        'Add .08 to color gain exponent and apply the prior upgrade again': '颜色产量指数增加 0.08，氧 XI 的批量购买效果再生效一次。',
+        'Square': '取平方：',
+        'and you bulk 2x E buyables per upgrade in this row': '。本行每项升级使 E 购买项的批量购买数翻倍。',
+        'Commutativity of addition outer log10 becomes ln': '「加法交换律」最外层的 log10 改为 ln。',
+        'multiplies E Point gain and you bulk 5x E buyables': '作为 E 点数产量的倍率，E 购买项的批量购买数变为 5 倍。',
+        'Estimated time: Infinite Time': '按当前产量无法达到',
+    });
+
+    const elements = { Carbon: '碳', Oxygen: '氧' };
+    zh.rules.unshift(
+        [/^You are gaining (.+) (Carbon|Oxygen) per second$/, (_, amount, element) => '每秒产生 ' + amount + ' ' + elements[element]],
+        [/^You are losing (.+)% of your (Carbon|Oxygen) per second$/, (_, percent, element) => '每秒损耗现有' + elements[element] + '的 ' + percent + '%'],
+        [/^Your best (Carbon|Oxygen) is (.+?) and you are netting (.+?) \1 per second$/, (_, element, best, net) => elements[element] + '的历史最高值为 ' + best + '，每秒净增 ' + net],
+        [/^Estimated time: (.+)$/, (_, duration) => {
+            const units = { 'µs': '微秒', 'ms': '毫秒', s: '秒', m: '分', h: '小时', d: '天', y: '年' };
+            return '预计还需 ' + duration.replace(/(µs|ms|s|m|h|d|y)\b/g, unit => units[unit]);
+        }],
+    );
+})(globalThis);
+
+/* Nitrogen and Phosphorus, including their challenges, milestone variants and Shift details. */
+(function (root) {
+    'use strict';
+    const zh = root.LIFE_ZH;
+    Object.assign(zh.terms, { Phosphate: '磷酸盐', 'D Points': 'D 点', 'E Points': 'E 点' });
+    Object.assign(zh.exact, {
+        'All previous primary currencies (hold shift to see) gain is raised ^ 1.001': '此前所有主要资源的产量取 1.001 次方（按住 Shift 查看资源）',
+        'Life Points, Hydrogen, Oxygen, Carbon, A Points, B Points, C Points, and Coins': '生命点、氢、氧、碳、A 点、B 点、C 点和硬币',
+        'Life Points, Hydrogen, Oxygen, Carbon, A Points, B Points, C Points, Science, and Coins': '生命点、氢、氧、碳、A 点、B 点、C 点、科学点和硬币',
+        'A Point gain is raised ^ 1.02': 'A 点产量取 1.02 次方',
+        'B Point gain is raised ^ 1.02': 'B 点产量取 1.02 次方',
+        'Add .001 to Cubic base': '三次函数的底数增加 0.001',
+        'Add .001 to Polynomial base': '多项式的底数增加 0.001',
+        'Each upgrade adds .001 to Exponential base': '每项升级使指数函数的底数增加 0.001',
+        'Keep the first row of Oxygen and Carbon upgrades upon Nitrogen reset and each upgrade raises C point gain ^1.0002': '氮重置时保留首行氧升级和碳升级。每项升级使 C 点产量取 1.0002 次方',
+        'Per upgrade multiply C Point and Carbon gain by best Nitrogen': '每项升级使 C 点和碳的产量乘以历史最高氮量',
+        'Token cost exponent is .55 and ln(Nitrogen) multiplies Nitrogen gain': '代币花费指数变为 0.55，氮产量乘以 ln(氮)',
+        'ln(Max(e,Nitrogen))': 'ln(max(e, 氮))',
+        'ln(Max(e,Nitrogen)) ^[challenges]': 'ln(max(e, 氮)) ^ [氮挑战完成次数]',
+        'Double-exponential divider is 1 and raise Nitrogen effect to the number of upgrades': '双指数的除数变为 1，氮效果取升级数量次方',
+        'Token buyable exponent is .5': '代币购买项的指数变为 0.5',
+        'You lose 100x Oxygen, Carbon, and Hydrogen': '氧、碳和氢的流失速度变为 100 倍',
+        'Fuel': '燃料',
+        'multiplies D Point gain': '倍增 D 点产量',
+        'Per upgrade D Points': '每项升级都使 D 点数',
+        'multiplies maxmimum fuel': '倍增燃料上限',
+        'log10(log10(Points))': 'log10(log10(生命点))',
+        'multiplies Nitrogen gain': '倍增氮产量',
+        'log10(Nitrogen) multiplies E Point gain and log10(E Points) multiplies Nitrogen gain': 'E 点产量乘以 log10(氮)，氮产量乘以 log10(E 点)',
+        'Add .1 to': '将 0.1 加到',
+        'and Quadratic gains a ln(x) term': '，二次函数增加一项 ln(x)',
+        'Per existence of 1 add .01 to': '「1 的存在性」每级都将 0.01 加到',
+        'log10(E Points) multiplies E Points and each existence of 0 past 21 multiplies E Point gain by 2': 'E 点产量乘以 log10(E 点)。「0 的存在性」超过 21 级后，每多一级，E 点产量翻倍',
+        'Each upgrade in this row reapplies the second part of Nitrogen XX and doubles E Point gain': '本行每项升级额外应用一次氮 XX 的第二项效果，并使 E 点产量翻倍',
+        'Autobuy E buyables': '自动购买 E 点购买项',
+        'Each Quadratic multiplies Nitrogen gain by 1.01': '二次函数每级使氮产量乘以 1.01',
+        'Existence of 0 affects fuel square rooting factor and you can buy each buyable every tick': '「0 的存在性」影响燃料开方系数，每个游戏刻都可购买每种购买项',
+        'E Points multiply D Points (up to 1e50000)': 'D 点产量乘以 E 点数，倍率上限为 1e50000',
+
+        'Token resets keep Hydrogen upgrades, the A and B buyable autobuyer bulks 5x, and per milestone squared multiply C Point gain by 10.': '代币重置时保留氢升级。A、B 点自动购买的批量变为 5 倍，C 点产量乘以 10^(氮里程碑数²)。',
+        'Token resets keep Hydrogen upgrades, the A and B buyable autobuyer bulks 5x, keep Hydrogen Science buyable autobuyers, and per milestone squared multiply C Point gain by 10.': '代币重置时保留氢升级和氢科学购买项的自动购买器。A、B 点自动购买的批量变为 5 倍，C 点产量乘以 10^(氮里程碑数²)。',
+        'You can bulk 5x C buyables, 4x A and B buyables, gain 10x coins, and keep a token milestone per Nitrogen reset.': 'C 点购买批量变为 5 倍，A、B 点变为 4 倍，硬币产量变为 10 倍。每次氮重置多保留一个代币里程碑。',
+        'You can bulk 5x C buyables, 4x A and B buyables, gain 10x coins, keep Oxygen Science buyable autobuyers, and keep a token milestone per Nitrogen reset.': 'C 点购买批量变为 5 倍，A、B 点变为 4 倍，硬币产量变为 10 倍。保留氧科学购买项的自动购买器，每次氮重置多保留一个代币里程碑。',
+        'Keep Corn and Deuterium VIII, Corn interval is at most 5, and gain 100x A, B, and C Points.': '保留「玉米」和氘 VIII，玉米的间隔最多为 5。A、B、C 点产量变为 100 倍。',
+        'Keep Corn and Deuterium VIII, Corn interval is at most 5, autobuy Hydrogen Science upgrades, Carbon Science upgrades do not have C Point requirements, and gain 100x A, B, and C Points.': '保留「玉米」和氘 VIII，玉米的间隔最多为 5。自动购买氢科学升级，碳科学升级免除 C 点要求。A、B、C 点产量变为 100 倍。',
+        'Keep Coffee, autobuy tokens, and you can bulk 4x C buyables.': '保留「咖啡」，自动购买代币，C 点购买批量变为 4 倍。',
+        'Keep Cookie and here..., coin upgrades are always possible to buy, and tokens do not reset Oxygen upgrades.': '保留「饼干」和「相当近……」。硬币升级随时可买，代币重置时保留氧升级。',
+        'Keep Cookie and here..., coin upgrades are always possible to buy, autobuy Oxygen Science upgrades, and tokens do not reset Oxygen upgrades.': '保留「饼干」和「相当近……」。硬币升级随时可买，自动购买氧科学升级，代币重置时保留氧升级。',
+        'Keep Carbon and Oxygen upgrades unlocked and tokens do not reset Carbon upgrades.': '保留碳、氧升级的解锁状态，代币重置时保留碳升级。',
+        'Keep Carbon and Oxygen upgrades unlocked, autobuy Carbon Science upgrades, and tokens do not reset Carbon upgrades.': '保留碳、氧升级的解锁状态，自动购买碳科学升级，代币重置时保留碳升级。',
+        'Keep one C point upgrade per reset and unlock an autobuyer for Radio Waves.': '每次重置多保留一项 C 点升级，解锁无线电波自动购买器。',
+        'Gain 20x coins, keep Egg is here., and you can autobuy the first level of C buyables.': '硬币产量变为 20 倍，保留「就在这里。」，可自动购买各 C 点购买项的第一级。',
+        'Keep coin upgrades on Nitrogen reset.': '氮重置时保留硬币升级。',
+        'Keep the first ten Oxygen and Carbon upgrades upon Nitrogen reset.': '氮重置时保留前十项氧升级和前十项碳升级。',
+        'Keep the first ten Oxygen and Carbon upgrades upon Nitrogen or Phosphorus resets.': '氮或磷重置时保留前十项氧升级和前十项碳升级。',
+        "Token resets don't reset anything.": '代币重置时保留所有内容。',
+        'Start with 50 tokens.': '初始拥有 50 枚代币。',
+        'Remove the ability to reset for Nitrogen, but get 100% of Nitrogen gain per second.': '关闭手动氮重置，每秒自动获得氮重置收益的 100%。',
+        "Unlock Nitrogen challenges which only keep content from before tokens and C Point gain 5's log10 becomes ln.": '解锁氮挑战，进入挑战仅保留代币之前的内容。「C 点增益 5」的 log10 改为 ln。',
+        "Unlock Nitrogen challenges which only keep content from before tokens, unlock Nitrogen Science, and C Point gain 5's log10 becomes ln.": '解锁氮挑战和氮科学。进入挑战仅保留代币之前的内容。「C 点增益 5」的 log10 改为 ln。',
+        'Raise Nitrogen IX to the number of N challenge completions.': '氮 IX 的效果取氮挑战完成次数次方。',
+        'C Point gain 10 amount multiplies its base.': '「C 点增益 10」的底数乘以自身等级。',
+        'You can bulk 5x E buyables.': 'E 点购买批量变为 5 倍。',
+        'Add .01 to left distributivity.': '左分配律的底数增加 0.01。',
+
+        'Four': '四', 'Six': '六', 'Nine': '九', 'Ten': '十',
+        'Fourteen': '十四', 'Fifteen': '十五', 'Sixteen': '十六', 'Twenty-one': '二十一',
+        'A buyables and': 'A 点购买项和',
+        'increase 1 effects are nullified': '增益 1 的效果失效',
+        'Per N challenge completion add .001 to Semi-exponential base': '每完成一次氮挑战，半指数函数的底数增加 0.001',
+        'Square root Oxygen gain': '氧产量取平方根',
+        "C Point gain 9's log10 becomes ln": '「C 点增益 9」的 log10 改为 ln',
+        'Four and C Point gain 6 is nullified': '沿用挑战「四」的限制，另使「C 点增益 6」失效',
+        'increase 1 base is multiplied by the square root of the number of challenge completions': '增益 1 的底数乘以挑战完成次数的平方根',
+        'Six and': '沿用挑战「六」的限制，另使',
+        'increase 2 is nullified': '增益 2 失效',
+        "C Point Gain 7's base is multiplied by log10(Nitrogen)": '「C 点增益 7」的底数乘以 log10(氮)',
+        'Nine and you cannot reset for more than fifty tokens': '沿用挑战「九」的限制，每次重置最多可获得 50 枚代币',
+        'Nitrogen multiplies Near-ultraviolet base and cube Near-ultraviolet base': '近紫外线的底数乘以氮量，并取三次方',
+        'Ten and C Point gain 5 is nullified': '沿用挑战「十」的限制，另使「C 点增益 5」失效',
+        'log10(Oxygen)^': 'log10(氧)^',
+        'multiplies Carbon gain and unlock a minigame for': '倍增碳产量，并解锁小游戏以提升',
+        "Fourteen and you can't gain A Points": '沿用挑战「十四」的限制，且无法获得 A 点',
+        'Per challenge completion add .03 to fuel square rooting factor': '每完成一次挑战，燃料开方系数增加 0.03',
+        'Per challenge completion add .01 to fuel square rooting factor': '每完成一次挑战，燃料开方系数增加 0.01',
+        'Fifteen and Oxygen gain cannot be increased from base': '沿用挑战「十五」的限制，氧产量仅取基础值',
+        'Add .001 to Exponential Increase base': '指数增益的底数增加 0.001',
+    });
+    Object.assign(zh.exact, {
+        'Gain .5 Nitrogen per second and you have one less token for prestige purposes': '每秒获得 0.5 氮。计算代币重置需求时，代币数视为少 1 枚',
+        'What is the imaginary period of exponential speed on two? Dm me: pg132#7975': '以 2 为底的指数速度，其虚周期是多少？把答案私信给 pg132#7975',
+        'Tire affects E Point gain': '轮胎的效果也作用于 E 点产量',
+        'Hint: There are generally an even number, and you should depress your shift key.': '提示：数量通常是偶数。试试按住 Shift 键。',
+        'Remove the ability to prestige but gain 100% of Phosphorus/s per second': '关闭手动磷重置。每秒将相当于一次重置的全部收益加入磷的基础产速',
+        'Per Iteration Phosphorus multiplies Nitrogen': '每次迭代都使氮产量乘以磷量',
+        "Log10(E Points) multiplies base Phosphorus gain and commutativity of addition's outer ln becomes log2": '磷的基础产量乘以 log10(E 点)，加法交换律的外层 ln 改为 log2',
+        'Each upgrade adds .01 to left distributivity base': '每项升级使左分配律的底数增加 0.01',
+        'Each upgrade makes E Points': '每项升级都使 E 点数',
+        'multiply D Point gain': '倍增 D 点产量',
+        'Each respect scalar multiples E Point gain by 1 + [upgrades]/10': '「数乘相容」每级使 E 点产量乘以（1 ＋ 升级数/10）',
+        'Each upgrade multiplies base Phosphorus gain by log10(log10(E Points))': '每项升级使磷的基础产量乘以 log10(log10(E 点))',
+        'Inner ln of commutativity of addition becomes log2, square': '加法交换律的内层 ln 改为 log2，平方系数',
+        'and unlock another layer': '，同时解锁新层级',
+        'Square initial Phosphorus gain and': '以下两项均取平方：磷的初始产量和',
+        'You can bulk 100x more C Point buyables': 'C 点购买项的批量变为 100 倍',
+        'Per µ iterations multiply Phosphorus gain': '每拥有 1 µ，磷产量就乘以迭代次数',
+        'If you have less than 10,000 seconds of base Phosphorus production gain 1000x base Phosphorus': '磷的基础产速低于 10,000 秒可累积的量时，基础产速的增长速度变为 1,000 倍',
+        'Add .05 to P → ΔP base': 'P → ΔP 的底数增加 0.05',
+        'Add .01 to Constant base': '常数的底数增加 0.01',
+        'N → ΔP cost base is 5.5 and each upgrade squares Life Point gain': 'N → ΔP 的花费底数变为 5.5，每项升级使生命点产量平方',
+        'N → ΔP cost base is 4.5 and each N → ΔN adds .01 to its base': 'N → ΔP 的花费底数变为 4.5，N → ΔN 每级使其自身底数增加 0.01',
+        'N → ΔP cost base is 4 and autobuy N → ΔN': 'N → ΔP 的花费底数变为 4，自动购买 N → ΔN',
+        'Each Dilation completion after 90 doubles Life gain and keep token content upon Life reset': '膨胀挑战超过 90 次后，每再完成一次，生命产量翻倍。生命重置时保留代币相关内容',
+        'Each Dilation completion after 90 quintuples Life gain and keep token content upon Life reset': '膨胀挑战超过 90 次后，每再完成一次，生命产量变为 5 倍。生命重置时保留代币相关内容',
+        'Each Dilation completion after 90 doubles Life gain and token cost exponent is .44': '膨胀挑战超过 90 次后，每再完成一次，生命产量翻倍。代币的花费指数变为 0.44',
+        'Per Phosphate upgrade log10(Phosphorus) multiplies Phosphorus/s gain': '每项磷酸盐升级使磷产速的增量乘以 log10(磷)',
+        "Remove Gas Tank's base cost": '移除油箱的基础花费',
+        'Per upgrade multiply Nitrogen Science gain by min(1e30, log10(Phosphorus))': '每项升级使氮科学产量乘以 min(1e30, log10(磷))',
+        'Reuse is exponential and keep Nitrogen upgrades on Phosphorus reset': '「再利用」按指数增长，磷重置时保留氮升级',
+        "Remove µ → ΔP's base cost": '移除 µ → ΔP 的基础花费',
+        'Per upgrade in this row gain 100x Phosphorus and subtract sqrt(min(4, this row upgrades)) from the µ cost base': '本行每项升级使磷产量乘以 100。µ 的花费底数减去 sqrt(min(4, 本行升级数))',
+        'Halve effective Reuse levels for cost purposes': '计算花费时，「再利用」的有效等级减半',
+        "You have one less effective tokens for prestige purposes and µ's base cost is 1e5x less": '计算代币重置需求时，代币数视为少 1 枚。µ 的基础花费除以 1e5',
+        'Keep Nitrogen Science upgrades on reset': '重置时保留氮科学升级',
+        'Keep Oxygen Science upgrades on reset': '重置时保留氧科学升级',
+
+        'Keep one Nitrogen milestone per reset, you have one less token for prestige purposes, and bulk 5x D buyables.': '每次重置多保留一个氮里程碑。计算代币重置需求时，代币数视为少 1 枚。D 点购买批量变为 5 倍。',
+        'Keep one Nitrogen milestone per reset, you have one less token for prestige purposes, and bulk 5x C and D buyables.': '每次重置多保留一个氮里程碑。计算代币重置需求时，代币数视为少 1 枚。C、D 点购买批量变为 5 倍。',
+        'Each of the first twenty resets doubles Phosphorus gain and bulk 5x E buyables.': '前 20 次重置每次使磷产量翻倍。E 点购买批量变为 5 倍。',
+        'Each of the first twenty resets doubles Phosphorus and Oxygen Science gain and bulk 5x E buyables.': '前 20 次重置每次使磷和氧科学产量翻倍。E 点购买批量变为 5 倍。',
+        'Unlock a D buyable and E Points': '解锁一项 D 点购买项，并使 E 点数',
+        'Unlock a D buyable, keep coin upgrades upon Phosphorus reset, and E Points': '解锁一项 D 点购买项，磷重置时保留硬币升级，并使 E 点数',
+        'multiply E Point gain.': '倍增 E 点产量。',
+        'Keep a D Point upgrade per reset, keep Nitrogen XXII, and increase effect exponent to 3.1.': '每次重置多保留一项 D 点升级，保留氮 XXII，磷效果指数提高至 3.1。',
+        'Keep Nitrogen challenges and Nitrogen resets and increase effect exponent to 3.14.': '保留氮挑战记录及氮重置次数，磷效果指数提高至 3.14。',
+        'Keep Nitrogen challenges and Nitrogen resets, autobuy Nitrogen Science upgrades, and increase effect exponent to 3.14.': '保留氮挑战记录及氮重置次数，自动购买氮科学升级，磷效果指数提高至 3.14。',
+        'Keep Carbon and Oxygen upgrades and increase effect exponent to π.': '保留碳和氧的升级，磷效果指数提高至 π。',
+        'Keep Carbon, Oxygen, and Hydrogen upgrades and increase effect exponent to π.': '保留碳、氧和氢的升级，磷效果指数提高至 π。',
+        'Per reset keep a Nitrogen upgrade and you can buy the first level of D buyables.': '每次重置多保留一项氮升级，可购买各 D 点购买项的第一级。',
+        'Per reset keep a Nitrogen upgrade, keep Reduce, Reuse, and Recycle levels, and you can buy the first level of D buyables.': '每次重置多保留一项氮升级，保留「减量」「再利用」「回收」的等级，可购买各 D 点购买项的第一级。',
+        'You can autobuy Iterations and the first levels of the first four rows of E buyables.': '可自动购买迭代，以及前四行各 E 点购买项的第一级。',
+        'Square Phosphorus gain.': '磷产量取平方。',
+        'Resetting Phosphorus gives you phosphorus per second instead of flat gain': '每次磷重置都会永久增加每秒获得的磷量。',
+        'The base gain formula is (log10(Nitrogen/13)-2026)': '基础收益公式为 (log10(氮/13)−2026)',
+        'The base gain formula is (log10(Nitrogen)-2220)': '基础收益公式为 (log10(氮)−2220)',
+        'Resetting resets all prior currencies, all prior minigame buyables,': '重置会清除此前的所有资源，以及此前所有的小游戏购买项、',
+        'all D and E point content, C Point upgrades,': '全部 D 点和 E 点内容、C 点升级、',
+        'Nitrogen content, and third row Oxygen and Carbon upgrades.': '氮相关内容，以及第三行氧升级和碳升级。',
+        'The effect on D and E points is hardcapped at 1ee7 and 1ee6 respectively.': '对 D 点和 E 点的加成分别以 1ee7 倍和 1ee6 倍为硬上限。',
+        'Capped at 1e10 for Science': '对科学的加成上限为 1e10 倍',
+        'effect formula: (sqrt(x)*2+1)': '效果公式：(sqrt(x)×2＋1)',
+        'effect formula: 10^(log10(x+1)': '效果公式：10^(log10(x＋1)',
+        'You can reset for': '重置可获得',
+        'Life Points for the next': '生命点即可再多获得 1 氮',
+        'Nitrogen for the next': '氮即可再多获得 1 点基础磷产速',
+    });
+    // The D and E minigames unlock from Nitrogen. The game colors coefficients
+    // and renders exponents as separate nodes, including in its Shift formulas.
+    Object.assign(zh.exact, {
+        'Linear Increase 1': '线性增益 1', 'Fuel Increase 1': '燃料增益 1', 'Fuel Increase 2': '燃料增益 2',
+        'Quadratic Increase': '二次增益', 'Exponential Increase': '指数增益', 'Fuel Efficiency': '燃油效率',
+        'Gas Pedal': '油门踏板', 'Engine': '发动机', 'Fuel Gauge': '燃油表', 'Accelerometer': '加速度计',
+        'Steering Wheel': '方向盘', 'Air Conditioning': '空调', 'Brake Pedal': '刹车踏板', 'Seat Belt': '安全带',
+        'Gas Gauge': '油量计', 'Parking Brake': '驻车制动', 'Gas Tank': '油箱', 'Tire': '轮胎',
+        'Iterations': '迭代', 'Respecting Scalars': '数乘相容', 'Respecting Addition': '加法相容',
+        'Existence of 0': '0 的存在性', 'Existence of 1': '1 的存在性',
+        'Commutativity of Addition': '加法交换律', 'Associativity of addition': '加法结合律',
+        'Left Distributivity': '左分配律', 'Right Distributivity': '右分配律', 'Associativity of Multiplication': '乘法结合律',
+        'Repetitive clicking': '反复点击', 'Arthritis cure': '关节炎疗法', 'Pre-frontal cortex': '前额叶皮层', 'Frontal cortex': '额叶皮层',
+        'Ankle sprain': '脚踝扭伤', 'Splint': '夹板', 'Cast': '石膏', 'Brace': '支具', 'Braces': '矫形器', 'Cyborg': '半机械人',
+        'Breakfast': '早餐', 'Brunch': '早午餐', 'Lunch': '午餐', 'Supper': '夜宵', 'Dinner': '晚餐',
+        'Multiplicative Identity': '乘法单位元', 'Even Prime': '偶质数', 'Odd Prime': '奇质数', 'Even square': '偶数平方', 'Safe Prime': '安全素数',
+        'Once per ten seconds gain fuel': '每 10 秒补充一次燃料',
+        'Once per 11 seconds gain fuel, unlock an autobuyer for Speed buyables, and double D Point gain': '每 11 秒补充一次燃料，解锁速度购买项的自动购买器，D 点产量翻倍',
+        'The autobuyer buys multiplier buyables and add .01 to quadratic base': '自动购买器也会购买倍率购买项，二次项的底数增加 0.01',
+        'Gain .2% of your max fuel per second and Nitrogen multiplies D Point gain': '每秒补充燃料上限的 0.2%，D 点产量乘以氮量',
+        'Each Gas Pedal adds 1 to': '每级油门踏板使下列系数增加 1：',
+        'and Speed buyables no longer cost anything': '，速度购买项免费',
+        'You can buy all buyables at once and per upgrade multiply Linear Increase 1 base by log8(x)^2': '可同时购买所有购买项，每项升级使「线性增益 1」的底数乘以 log8(x)²',
+        'Cube upgrade component in Quadratic Increase base': '将二次增益底数中由升级决定的部分取三次方',
+        'Square upgrade component in Quadratic Increase base': '将二次增益底数中由升级决定的部分取平方',
+        'You can bulk 1.3x buyables per upgrade (floored)': '每项升级使购买批量乘以 1.3，结果向下取整',
+        'D Point gain multiplies C point gain and fuel multiplies Carbon gain': 'C 点产量乘以 D 点产量，碳产量乘以燃料量',
+        'Each Quadratic increase increases': '每级二次增益使',
+        'by 1 and triple D point gain': '增加 1，并使 D 点产量变为 3 倍',
+        'The square rooting factor is 11': '燃料开方系数变为 11',
+        'The square rooting factor is 12 and unlock a challenge': '燃料开方系数变为 12，并解锁一个挑战',
+        'multiplies Nitrogen gain and unlock a challenge': '倍增氮产量，并解锁一个挑战',
+        'Bulk 10x and D buyables no longer cost anything': '购买批量变为 10 倍，D 点购买项免费',
+        'Each upgrade doubles Nitrogen gain': '每项升级使氮产量翻倍',
+        'Square base Nitrogen gain': '氮的基础产量取平方',
+        'Make the inner log10 of commutativity of addition ln and E Points': '加法交换律的内层 log10 改为 ln，E 点数',
+        'multiplies D Points': '倍增 D 点产量',
+        'Each existence of 1 multiples E point gain by 1.02': '「1 的存在性」每级使 E 点产量乘以 1.02',
+        'Reduce Iterations exponent to x+1': '迭代的花费指数降低为 x+1',
+        'and bulk 5x all minigame buyables': '，所有小游戏购买项的批量变为 5 倍',
+        'Gain fuel': '加油', 'Gain 5 + 2% fuel': '补充 5 单位燃料，另加上限的 2%',
+        'Speed': '速度', 'Multipliers': '倍率',
+        'You can refuel the car by clicking. The car goes faster based on how much fuel it has.': '点击「加油」补充燃料。燃料越多，车速越快。',
+        'D Point gain is based on speed (which is based on fuel), but you lose 1% of your fuel every second.': 'D 点产量取决于车速。每秒消耗当前燃料的 1%。',
+        'is fuel/10, but every time': '等于燃料量除以 10。每当',
+        ')/100, softcapped at 10,000:': ')/100，超过 10,000 后按此公式衰减：',
+        'This tab has upgrades for passive fuel generation': '此页的升级可自动补充燃料。',
+        'This tab has buyables for increasing point gain': '此页的购买项可提高 D 点产量。',
+        'This tab has buyables for increasing speed': '此页的购买项可提高车速。',
+        'Gain formula is f': '产量公式为 f',
+        '(0) times multipliers': '(0) × 总倍率',
+        'Function formula: f(x)=': '函数公式：f(x)=',
+        '(x) = f(x) and f': '(x) = f(x)，且 f',
+        'and addition is associative base': '及加法结合律的底数',
+        '(Gas Pedal levels)': '(油门踏板等级)', '(Linear Increase 1 buyables)': '(线性增益 1 等级)',
+        '(log10(D Points))': '(log10(D 点))', '(log10(Fuel))': '(log10(燃料))',
+        '(Quadratic Increase levels)': '(二次增益等级)', '(Upgrades)': '(升级数)',
+        '2*upgrades': '2 × 升级数', '[upgrades]^3/100*x': '[升级数]³/100 × x',
+        '[upgrades]/100*x': '[升级数]/100 × x', 'ln(Linear levels)^x': 'ln(线性函数等级)^x',
+        'log10(log10(Points))^x': 'log10(log10(生命点))^x',
+    });
+    const gainTargets = {
+        'Linear speed coefficient': '线性速度系数', 'Maximum Fuel': '燃料上限',
+        'Quadratic speed coefficient and Fuel Increase 1 base': '二次速度系数与燃料增益 1 的底数',
+        'exponential speed base': '指数速度底数', 'square rooting factor': '燃料开方系数',
+        'D Point gain': 'D 点产量', 'E Point gain': 'E 点产量',
+        'Linear base per Quadratic': '每级二次函数提供的线性函数底数加成',
+        'Constant base per Constant': '每级常数提供的常数底数加成',
+        'respecting scalar and Quadratic base': '数乘相容与二次函数的底数',
+    };
+    for (const [target, label] of Object.entries(gainTargets)) {
+        zh.rules.unshift([new RegExp('^:\\s*([+*])(.+) to ' + target + '$'), (_, op, amount) =>
+            '：' + label + (op === '+' ? ' ＋ ' : ' × ') + amount]);
+    }
+    zh.rules.unshift(
+        [/^Multipliers: x(.+) Multiplier from fuel: x(.+)$/, '总倍率：×$1　燃料倍率：×$2'],
+        [/^Gain per second: (.+)$/, '每秒产量：$1'],
+        [/^Current speed formula: (.+)$/, '当前车速公式：$1'],
+        [/^gets (.+) times larger, it is square rooted$/, '增至原来的 $1 倍，就再取一次平方根'],
+        [/^([\dEeFf.,+^()/ -]+) fuel$/, '燃料：$1'],
+        [/^If you have less than 10,000 seconds worth of Nitrogen Production you will gain (\d+)x$/, '当前氮量低于 10,000 秒的产量时，氮产量变为 $1 倍'],
+        [/^Next in: (.+)$/, '距下次补充：$1'],
+        [/^Current gain is (.+)\/s$/, '当前每秒获得 $1 E 点'],
+        [/^log([\d.,]+)\(Linear levels\)\^x$/, 'log$1(线性函数等级)^x'],
+        [/^:\s*(.+) ([DE]) Points$/, '：$1 $2 点'],
+        [/^:\s*\+(.+) iterations$/, '：迭代次数 ＋ $1'],
+        [/^:\s*([+*])(.+) to$/, (_, op, amount) => '：' + amount + (op === '+' ? ' 加到 ' : ' 乘入 ')],
+        [/^The cheapest buyable \((\d+)\) costs (.+?)\. You have 0 points\.$/, '最便宜的购买项（$1）花费 $2，当前点数为 0。'],
+        [/^The cheapest buyable \((\d+)\) costs (.+?)\. You have (.+) times (more|less) points\.$/, (_, id, cost, factor, relation) =>
+            '最便宜的购买项（' + id + '）花费 ' + cost + '，' + (relation === 'more' ? '当前点数为花费的 ' + factor + ' 倍。' : '花费为当前点数的 ' + factor + ' 倍。')],
+        [/^The cheapest buyable \((\d+)\) costs (.+)\.$/, '最便宜的购买项（$1）花费 $2。'],
+        [/^Req: (.+) E Points$/, '需要 $1 E 点'],
+        [/^You need ([\dEeFf.,+^()\s-]+)$/, '需要 $1'],
+        [/^You have three less token for prestige purposes and Life Milestone 21 becomes (\S+)$/, '计算代币重置需求时，代币数视为少 3 枚。生命里程碑 21 的门槛变为 $1'],
+        [/^N → ΔP cost base is ([\d.]+)$/, 'N → ΔP 的花费底数变为 $1'],
+        [/^Life Milestone 21 is (\S+) and add .01 to Constant base$/, '生命里程碑 21 的门槛变为 $1，常数的底数增加 0.01'],
+        [/^You have done (.+) (Nitrogen|Phosphorus) resets$/, '你已进行 $1 次$2重置'],
+        [/^(.+) (Nitrogen|Phosphorus) resets?$/, '$1 次$2重置'],
+        [/^(.+) Nitrogen and (\d+) Nitrogen challenges$/, '$1 氮，完成 $2 个氮挑战'],
+        [/^Your best Nitrogen is (.+)$/, '历史最高氮量为 $1'],
+        [/^You are gaining (.+) Nitrogen per second$/, '每秒获得 $1 氮'],
+        [/^Your best Phosphorus is (.+) and your base Phosphorus\/s is (.+)$/, '历史最高磷量为 $1，当前基础产速为每秒 $2 磷'],
+        [/^You are gaining (.+) Phosphorus\/s and (.+) base Phosphorus\/s$/, '每秒获得 $1 磷，基础产速的增量为 $2 磷/秒'],
+        [/^You are gaining (.+) Phosphorus\/s$/, '每秒获得 $1 磷'],
+        [/^(.+) base Phosphorus\/s$/, '$1 磷/秒的基础产速'],
+        [/^multiplying Point, Hydrogen, Oxygen, Carbon, C Point, and color production gain by (.+)\.$/, '使生命点、氢、氧、碳、C 点和颜色的产量乘以 $1。'],
+        [/^multiplying Point, Hydrogen, Oxygen, Carbon, C Point, Carbon Science, Oxygen Science and color production gain by (.+)\.$/, '使生命点、氢、氧、碳、C 点、碳科学、氧科学和颜色的产量乘以 $1。'],
+        [/^multiplying all minigame point gain by (.+) and Nitrogen gain by (.+)\.$/, '使所有小游戏点数的产量乘以 $1，氮产量乘以 $2。'],
+        [/^multiplying all minigame point gain by (.+) and prior prestige gain$/, '使所有小游戏点数的产量乘以 $1，此前各层的重置收益'],
+        [/^by (.+)\.$/, '乘以 $1。'],
+        [/^(e[\d,]+) Points$/, '$1 生命点']
+    );
+})(typeof window === 'undefined' ? globalThis : window);
+
+/* Text nodes from the µ layer, including nodes split by colored symbols and exponents. */
+(function (root) {
+    'use strict';
+    const zh = root.LIFE_ZH;
+    Object.assign(zh.exact, {
+        'Each constant multiplies E Point gain by log10(10+µ) and': '每级常数使 E 点产量乘以 log10(10+µ)，另外',
+        'multiplies Phosphorus gain': '也作为磷产量的倍率',
+        'Multiply Phosphorus gain by (1 + µ/100)^sqrt(associativity of *) and reduce the µ cost base by ceil(40*[this row upgrades]': '磷产量乘以 (1+µ/100)^√(乘法结合律等级)，µ 的费用底数减去 ceil(40×[本行已购升级数]',
+        'Per µ': '每份 µ',
+        'Bulk 10x C, D, and E buyables and gain 10x Phosphorus': 'C、D、E 可购买项每次可买 10 级，磷产量 ×10',
+        'Bulk 10x C, D, and E buyables and gain 5x Phosphorus per upgrade': 'C、D、E 可购买项每次可买 10 级，每项升级使磷产量 ×5',
+        'Note: All future upgrades that cost Phosphorus set µ to 0 and do a µ reset': '注意：此后购买消耗磷的升级会将 µ 归零，并触发 µ 重置。',
+        'Unlock µ buyables. Buying any µ buyable forces a µ reset': '解锁 µ 可购买项。每次购买都会触发 µ 重置。',
+        'You can buy max µ, you have one less effective token for prestige purposes and µ III becomes log6': 'µ 可一次买到上限。转生时按少一枚代币计算，µ III 的对数底数变为 6。',
+        'Per upgrade double Phosphorus gain': '每项升级使磷产量翻倍',
+        'You have one less effective token for prestige purposes': '转生时按少一枚代币计算',
+        'Buying µ buyables no longer costs µ or Phosphorus and remove the second µ effect softcap': '购买 µ 可购买项不再消耗 µ 或磷，并移除 µ 效果的第二重软上限。',
+        'µ resets no longer do anything and you bulk 100x minigame buyables': 'µ 重置不再影响已有进度，小游戏可购买项每次可买 100 级。',
+        'Automatically reset for µ and you can bulk unlimited minigame buyables': '自动重置以获得 µ，小游戏可购买项可一次买到上限。',
+        'N → ΔP base is 9': 'N → ΔP 的底数变为 9',
+        "α → ∂α log8's become log7 and subtract .01 from the µ cost exponent": 'α → ∂α 的对数底数由 8 变为 7，µ 的费用指数降低 0.01。',
+        'Oxygen multiplies Point gain and token cost exponent is .48': '生命点产量乘以氧的数量，代币的费用指数变为 0.48。',
+        "α → ∂α log6's become log5 and log10(Lives) exponentiates Life Point gain": 'α → ∂α 的对数底数由 6 变为 5，生命点产量提升至 log10(生命数) 次方。',
+        'Every upgrade adds .001 to Constant base': '每项升级使常数的底数增加 0.001',
+        'N → ΔP cost base is 6': 'N → ΔP 的费用底数变为 6',
+        'Per milestone multiply base Phosphorus gain by total tokens and you no longer lose Oxygen or Carbon.': '每达成一个里程碑，磷的基础产量就乘以累计代币数。氧和碳停止流失。',
+        'Unlock a new E buyable, and you no longer lose any Hydrogen resources.': '解锁一个新的 E 可购买项，所有氢类资源停止流失。',
+        'E Points multiply D Points and each associativity of addition adds .01 to': 'D 点产量乘以 E 点数。每级加法结合律给以下参数加 0.01：',
+        'Iterations cost exponent is now x': '迭代的费用指数变为 x',
+        'µ^10 multiplies': '将 µ¹⁰ 乘入系数',
+        'µ cost exponent is 1.93 and unlock a buyable': 'µ 的费用指数变为 1.93，并解锁一个可购买项。',
+        'Oxygen Carbon synergy gets affected by tokens': '代币也会影响氧和碳的协同效果',
+        'Each µ adds .001 to the Cubic base and µ cost exponent is 1.92': '每份 µ 使三次项的底数增加 0.001，µ 的费用指数变为 1.92。',
+        'Each µ adds .001 to the Polynomial base': '每份 µ 使多项式的底数增加 0.001',
+        'Add 1 to µ → ΔN base and µ cost exponent is 1.91': 'µ → ΔN 的底数增加 1，µ 的费用指数变为 1.91。',
+        'Nothing!': '无额外效果。',
+        'Per µ milestone double Phosphorus gain': '每达成一个 µ 里程碑，磷产量就翻倍。',
+        "Remove µ → ΔN's base cost and add 2 to its exponential divisor": '移除 µ → ΔN 的基础费用，并使其指数中的除数增加 2。',
+        "Remove P → Δµ's base cost": '移除 P → Δµ 的基础费用',
+        "Remove µ's base cost": '移除 µ 的基础费用',
+        'Reduce µ cost base by 1': 'µ 的费用底数降低 1',
+        'Reduce µ cost base by 1 and halve Recycle scaling': 'µ 的费用底数降低 1，回收的费用增长系数减半。',
+        'Reduce µ cost base by 1 and C buyables permanently cost nothing': 'µ 的费用底数降低 1，C 可购买项永久免费。',
+        'Note: Can only buy while in Dilation': '仅能在膨胀期间购买',
+        'Note: if you are in Dilation then the effect is capped at 1e12': '膨胀期间，该效果的上限为 1e12。',
+        'Effect is hardcapped at .5': '效果的硬上限为 0.5',
+        'multiplying Phosphorus gain by Phosphorus': '磷产量乘以 磷',
+        'effect formula: .01*x (softcapped': '效果公式：0.01×x（已触及软上限',
+        "µ resets no longer do anything, remove P → ΔP and P → ΔN's base costs, and you bulk 100x minigame buyables": 'µ 重置不再影响已有进度。移除 P → ΔP 和 P → ΔN 的基础费用，小游戏可购买项每次可买 100 级。',
+        'Automatically reset for µ, reduce µ cost base by 1, and you can bulk unlimited minigame buyables': '自动重置以获得 µ，µ 的费用底数降低 1，小游戏可购买项可一次买到上限。',
+        'Oxygen multiplies Point gain, Life Milestone 21 is e2e42, and token cost exponent is .48': '生命点产量乘以氧的数量。生命里程碑 21 的要求变为 e2e42，代币的费用指数变为 0.48。',
+        "α → ∂α log6's become log5, Life Milestone 21 is e2e44, and log10(Lives) exponentiates Life Point gain": 'α → ∂α 的对数底数由 6 变为 5，生命里程碑 21 的要求变为 e2e44，生命点产量提升至 log10(生命数) 次方。',
+        'N → ΔP cost base is 6 and Life Milestone 21 is ee45': 'N → ΔP 的费用底数变为 6，生命里程碑 21 的要求变为 ee45。',
+        'and Carbon Science upgrades are kept': '，并保留碳科学升级',
+        'µ cost exponent is 1.96 and per milestone gain 5x Phosphorus': 'µ 的费用指数变为 1.96。每达成一个里程碑，磷产量就乘以 5。',
+        "µ cost exponent is 1.93, µ's base cost is 100x less, and unlock a buyable": 'µ 的费用指数变为 1.93，基础费用降至 1/100，并解锁一个可购买项。',
+        "Each µ adds .001 to the Cubic base, µ's base cost is 100x less, and µ cost exponent is 1.92": '每份 µ 使三次项的底数增加 0.001。µ 的基础费用降至 1/100，费用指数变为 1.92。',
+        "Add 1 to µ → ΔN base, µ's base cost is 100x less, and µ cost exponent is 1.91": 'µ → ΔN 的底数增加 1。µ 的基础费用降至 1/100，费用指数变为 1.91。',
+    });
+    zh.rules.unshift(
+        [/^Per µ multiply Phosphorus gain by log(\d+)\(Phosphorus\)$/, '每份 µ 使磷产量乘以 log$1(磷)'],
+        [/^multiply Phosphorus gain by log(\d+)\(Phosphorus\)$/, '使磷产量乘以 log$1(磷)'],
+        [/^µ III log(\d+) becomes log(\d+)$/, 'µ III 的对数底数由 $1 变为 $2'],
+        [/^Per upgrade in this row gain (\d+)x Phosphorus gain$/, '本行每项升级使磷产量 ×$1'],
+        [/^α → ∂α log(\d+)'s become log(\d+)$/, 'α → ∂α 的对数底数由 $1 变为 $2'],
+        [/^α → ∂α log(\d+)'s become log(\d+) and Life Milestone 21 (?:becomes|is) (\S+)$/, 'α → ∂α 的对数底数由 $1 变为 $2，生命里程碑 21 的要求变为 $3。'],
+        [/^µ cost exponent is ([\d.]+)$/, 'µ 的费用指数变为 $1'],
+        [/^You are gaining an estimated (.+) µ\/s$/, '预计每秒获得 $1 µ'],
+        [/^You are gaining (.+) Phosphorus\/s$/, '每秒获得 $1 磷'],
+        [/^: \*(.+) to (Phosphorus(?: gain)?|Protein)$/, (_, amount, resource) => '：' + (resource === 'Protein' ? '蛋白质' : '磷') + '产量 ×' + amount],
+        [/^: \+(.+) to prior exponent dividers$/, '：前面各项指数的除数 +$1'],
+        [/^: \+(.+) to µ → ΔP base$/, '：µ → ΔP 的底数 +$1'],
+        [/^: -(.+) to µ cost exp$/, '：µ 的费用指数 −$1'],
+        [/^: \/(.+) to N → ΔP cost$/, '：N → ΔP 的费用 ÷$1'],
+        [/^effect formula: \.01\*x( \(softcapped\))? resulting in \^(.+) the Phosphorus\.$/, (_, cap, exponent) => '效果公式：0.01×x' + (cap ? '（已触及软上限）' : '') + '，最终磷数量为原来的 ' + exponent + ' 次方。'],
+        [/^\) resulting in \^(.+) the Phosphorus\.$/, '），最终磷数量为原来的 $1 次方。'],
+    );
+}(typeof window !== 'undefined' ? window : globalThis));
+
+/* Life gain reference and the nested Dilation challenge reference. */
+(function (root) {
+    'use strict';
+    const dictionary = root.LIFE_ZH;
+    Object.assign(dictionary.exact, {
+        'Initial life gain: sqrt(log2(log2(log10(Life Points)))-9)': '初始生命收益：sqrt(log2(log2(log10(生命点)))−9)',
+        'Life resets reset everything before Life except achievements': '生命重置会保留成就，并重置生命层之前的所有其他内容。',
+        'For unlocking Life, you maintain all minigame autobuyers and token resets do nothing.': '解锁生命后，所有小游戏自动购买器都会保留，代币重置也不会再清空进度。',
+        'Life affects most prior currencies:': '生命会影响之前的大部分资源：',
+        'Life Points, Hydrogen, Atomic Hydrogen, Deuterium,': '生命点、氢、原子氢、氘、',
+        'Carbon, Oxygen, Nitrogen, Phosphorus/s, Coins, Color amounts,': '碳、氧、氮、每秒磷产量、硬币、各颜色的数量、',
+        'A Points, B Points, C Points, D Points, and E Points.': 'A、B、C、D 和 E 点数。',
+        'Dilation nerfs x → 10^(log10(x)^exp)': '膨胀按以下公式削弱数值：x → 10^(log10(x)^exp)，其中 exp 为膨胀指数。',
+        'Exponential dividers are hardcapped at 1e9': '指数除数的硬上限为 1e9。',
+        'Capped at 1e10': '上限为 1e10。', 'Capped at 1e10 and not affected by Life milestone 1': '上限为 1e10，不受生命里程碑 1 影响。',
+        'Challenge depths': '挑战深度',
+        'If you are in challenge AB then you are in challenge A twice and challenge B once.': '在挑战 AB 中，初始计入两层挑战 A 和一层挑战 B。',
+        'Additionally each challenge other than challenge 2 puts you in the previous challenge and challenge 2 one more time.': '除挑战 2 外，每层挑战还会额外计入一层前一编号的挑战和一层挑战 2。',
+        'For example, challenge 45: By default its challenge 4 twice and challenge 5 once.': '例如，挑战 45 初始计入两层挑战 4 和一层挑战 5。',
+        'However, you are also in challenge 4 again because you are in challenge 5.': '其中的挑战 5 又会额外计入一层挑战 4。',
+        'So in effect you are in challenges 2/3/4/5 a total of 10/3/3/1 times.': '逐层算下来，挑战 2、3、4、5 的深度分别为 10、3、3、1。',
+        'Note: Depths is the number of times you are in the given challenge.': '某项挑战的深度，就是它被重复计入的层数。',
+        'The effects of challenges': '各项挑战的效果',
+        'Challenge 2: Add .01 to µ cost exponent per depth': '挑战 2：每层深度使 µ 的花费指数增加 0.01。',
+        'Challenge 3: Dilate Oxygen and Carbon gain ^.99 per depth+1 choose 2': '挑战 3：以 0.99 为指数对氧和碳的收益施加膨胀削弱，次数为深度 × (深度+1)/2。',
+        'Challenge 3: Dilate Oxygen and Carbon gain ^.985-depth/200 per depth+1 choose 2': '挑战 3：以 0.985−深度/200 为指数对氧和碳的收益施加膨胀削弱，次数为深度 × (深度+1)/2。',
+        'Challenge 4: Subtract floor(35*depth': '挑战 4：膨胀指数减去 floor(35×深度',
+        ')/1000 from the Dilation exponent': ')/1000。',
+        'Challenge 5: Dilate Life Point gain ^.665': '挑战 5：生命点收益的膨胀指数为 0.665',
+        'Challenge 5: Dilate Life Point gain ^.713': '挑战 5：生命点收益的膨胀指数为 0.713',
+        'sqrt(depth)': '√深度',
+        'Challenge 6: Per challenge 2 depth + 86 dilate Life Point gain ^(.96^depth': '挑战 6：对生命点收益施加「挑战 2 深度+86」次膨胀削弱，每次的指数为 (0.96^深度',
+        'Challenge 6: Per challenge 2 depth + 86 dilate Life Point gain ^(.951^depth': '挑战 6：对生命点收益施加「挑战 2 深度+86」次膨胀削弱，每次的指数为 (0.951^深度',
+        'Challenge 7: Challenge 6 base is reduced by .023*depth': '挑战 7：挑战 6 的底数减去 0.023×深度',
+        'Challenge 7: Challenge 6 base is reduced by .0188*depth': '挑战 7：挑战 6 的底数减去 0.0188×深度',
+        'Challenge 8: Challenge 3 to 7 depths are 3.3 + depths/2 times more and': '挑战 8：挑战 3 至 7 的深度乘以 (3.3+深度/2)，',
+        'challenge 2 is .5 + depths/2 times more': '挑战 2 的深度乘以 (0.5+深度/2)。',
+        'Challenge 8: Challenge 2 to 7 depths are 2.36 + depths/2 times more': '挑战 8：挑战 2 至 7 的深度乘以 (2.36+深度/2)。',
+        'Note: Effect gem amounts above 10,000 are hardcapped and': '计算效果时，宝石数量的硬上限为 10,000。',
+        'above 1,000 are softcapped x → (7+log10(x))': '宝石数量超过 1,000 后，按软上限公式折算：x → (7+log10(x))',
+        'Base Phosphorus gain is set to 1 so you can still gain Phosphorus': '基础磷收益设为 1，因此挑战中仍能获得磷。',
+    });
+    dictionary.rules.unshift(
+        [/^Current base gain is (\S+) and gain exp is (\S+)$/, '当前基础生命收益为 $1，收益指数为 $2。'],
+        [/^Current gain formula is \((log2\(log2\(log10\(Life Points\)\)\)|log2\(log10\(Life Points\)\))([+-]\S+)\)$/,
+            (_, formula, adjustment) => '当前生命收益公式：(' + formula.replace('Life Points', '生命点') + adjustment + ')']
+    );
+})(typeof window === 'undefined' ? globalThis : window);
+
+/* Amino Acid reset effects, RNA production estimates and the Info tab. */
+(function (root) {
+    'use strict';
+    const zh = root.LIFE_ZH;
+    Object.assign(zh.exact, {
+        'The cheapest buyable other than mRNA and tRNA is': '除 mRNA 和 tRNA 外，当前最便宜的购买项是',
+        'Amino resets (in order) all Life content, N → ΔN levels,': '氨基酸重置会依次清空生命层的全部内容、N → ΔN 的等级、',
+        'the last two rows of Phosphorus and mu upgrades and finally does a Life reset.': '磷与 µ 的最后两排升级，最后执行一次生命重置。',
+        'For unlocking Amino, Nitrogen and Phosphorus resets permanently do nothing and token and Nitrogen content is permanently kept upon Life resets.': '解锁氨基酸后，氮和磷重置不再清空进度，生命重置也会永久保留代币和氮层的内容。',
+        'For unlocking Amino, Nitrogen and Phosphorus resets permanently do nothing, Oxygen Science and Nitrogen Science buyables cost nothing, and token and Nitrogen content is permanently kept upon Life resets.': '解锁氨基酸后，氮和磷重置不再清空进度，氧科学与氮科学的购买项免费，生命重置会永久保留代币和氮层的内容。',
+        'Note that you have thus reached a point in the game where henceforth': '从现在起，重置时将永久保留',
+        'Carbon, Oxygen, minigame, token, and Hydrogen content will not get reset.': '碳、氧、小游戏、代币和氢层的内容。',
+        'it makes it so that if you have an odd number of completions you get a free completion.': '挑战完成次数为奇数时，免费补一次完成次数。',
+        'passive gain only gives up to 1,000 gems.': '每种宝石最多可被动积累到 1,000 颗。',
+        'Base protein gain is log10(10+Amino Acid)': '蛋白质基础产量为 log10(10+氨基酸)。',
+        'Currently your mRNA and tRNA make your non-mRNA and non-tRNA boosts': '在当前 mRNA 和 tRNA 的作用下，其余来源的蛋白质产量加成',
+        'Amino Acid upgrade': '氨基酸升级',
+        'Protein Science upgrade': '蛋白质科学升级',
+        'Each': '每项',
+        'milestone': '里程碑',
+        'gives a': '带来的倍率为',
+        'primarily gives a': '提供的基础倍率为',
+        'boost to protein gain.': '倍。',
+        'The next non-0 gem amount gives a': '多拥有一种宝石，蛋白质倍率变为',
+        'and the next miRNA give a': '下一级 miRNA 提供的倍率为',
+        'Due to snRNA the next siRNA gives a': '受 snRNA 影响，下一级 siRNA 提供的倍率为',
+        'Amino Acid gain from the next shRNA gives a': '下一级 shRNA 提高氨基酸产量，间接提供的倍率为',
+        'That means in total,': '综合上述效果，各项的总倍率如下。',
+        'The next': '下一级',
+        'If you are gaining X protein/s from sources other than tRNA and mRNA,': '若 tRNA 和 mRNA 以外的来源每秒产生 X 蛋白质，',
+        'and your mRNA and tRNA net ^Y protein gain': '且 tRNA 和 mRNA 使蛋白质产量取 Y 次方，',
+        'then you get an additional (X/1000)': '则每秒额外获得 (X/1000)',
+        'protein per second.': '蛋白质。',
+        'Note: hardcapped at 1e125 in Customizable': '在「自定义」挑战中，此效果上限为 1e125。',
+        '[Non zero gem challenges]^x': '(拥有宝石的挑战数)^x',
+        'siRNA levels^x': '(siRNA 等级)^x',
+        'ln(siRNA levels)^x': 'ln(siRNA 等级)^x',
+        '(Mu)^x': 'µ^x',
+        '(Mu*Infrared)^x': '(µ × 红外线)^x',
+        '(sqrt(Mu))^x': '(√µ)^x',
+        '(sqrt(Mu)*Infrared)^x': '(√µ × 红外线)^x',
+    });
+    zh.rules.unshift(
+        [/^(.+) Amino Acid and (.+) Protein$/, '$1 氨基酸和 $2 蛋白质'],
+        [/^multiply Life gain by (.+)\.$/, '生命产量乘以 $1。'],
+        [/^You have done (.+) Amino Acid resets$/, '已进行 $1 次氨基酸重置'],
+        [/^Current gain is (.+) Protein per second$/, '当前每秒产生 $1 蛋白质'],
+        [/^For buyables to take 1ms to be affordable, you would have (.+) protein$/, '若要每毫秒就能购买一次，需要拥有 $1 蛋白质。'],
+        [/^Current time to buy a buyable is approximately (.+)$/, '目前约每 $1 可购买一次。'],
+        [/^and you are gaining approximately (.+) OoM of protein per second$/, '蛋白质数量每秒约增长 $1 个数量级。'],
+        [/^and costs (.+)$/, '，花费为 $1'],
+        [/^which is (.+) more than what you have, and is estimated to take (.+)$/, '是现有蛋白质的 $1 倍，预计还需 $2。'],
+        [/^Initial Amino Acid gain: \(cbrt\(log2\(Lives\)-([\d,]+)\)-7\)$/, '氨基酸初始产量为 (∛(log2(生命)−$1)−7)'],
+        [/^effectively \^(.+?) meaning a 2x boost to protein gain nets (.+?) more total protein$/, '相当于取 $1 次方。因此，其余来源的产量翻倍，相当于蛋白质总量变为 $2 倍。下文各项依次列出直接倍率与实际倍率。'],
+        [/^((?:log\d+|ln)\((?:log\d+|ln)\()Points(\)\)\^x)$/, '$1生命点$2'],
+        [/^Each ([a-z]+RNA) primarily gives a$/, '每级 $1 提供的基础倍率为'],
+        [/^Amino Acid ([IVX]+) makes the next ([a-z]+RNA) give a$/, '受氨基酸 $1 影响，下一级 $2 提供的倍率为'],
+        [/^(?:Amino )?Milestone (\d+) makes the next ([a-z]+RNA) give a$/, '受氨基酸里程碑 $1 影响，下一级 $2 提供的倍率为'],
+        [/^:\s*\*(.+) to Protein gain$/, '：蛋白质产量 ×$1'],
+        [/^:\s*\^(.+) to Life Point gain$/, '：生命点产量取 $1 次方'],
+    );
+})(globalThis);
+
+/* Cells Info, stem-cell challenge rewards and the Iota timer and formulas. */
+(function (root) {
+    'use strict';
+    const zh = root.LIFE_ZH;
+    Object.assign(zh.exact, {
+        'Cell effect: (Cells+9)': '细胞效果：(细胞数+9)',
+        'Cell resets (in order) DNA content, Amino Acid content, Life buyables and gems.': '细胞重置会依次清空 DNA、氨基酸、生命购买项和宝石。',
+        'Note that Anti- challenges are never reset.': '反挑战的完成记录永久保留。',
+        'For unlocking Cells permanently keep Dilation completions': '解锁细胞后，永久保留膨胀挑战的完成次数，',
+        'add 10 to base Life Point gain, and gems from C55 and easier challenges.': '生命点基础产量增加 10，并永久保留 C55 及更简单挑战的宝石。',
+        'Additionally, you permanently autobuy tokens and Radio Waves.': '代币与无线电波也会永久自动购买。',
+        'Entering a minigame unlocks a tab for said minigame.': '进入小游戏后，会出现对应的标签页。',
+        'The only thing kept upon resetting a minigame is upgrades, unless otherwise stated.': '除非另有说明，每轮小游戏重置时只保留升级。',
+        'Initially there is a 60 second timer for the minigame,': '小游戏初始时限为 60 秒。',
+        'at which point your progress is reset and you are kicked out of the tab.': '时间一到，本轮进度重置，并自动离开该标签页。',
+        'Your total resource gain in each minigame is kept track of, and the basis of some upgrades.': '每项小游戏都会记录累计资源产量，部分升级按这个数值计算。',
+        'log10(10+Stem cells) multiplies Cells and all minigame gain': '细胞及所有小游戏的资源产量乘以 log10(10+干细胞)。',
+        'Single-Strand DNA-binding protein effect on Stem Cell gain is disabled while in Secondary if you have at least 10 Secondary completions': '完成二级挑战至少 10 次后，在该挑战内，单链 DNA 结合蛋白对干细胞产量的加成失效。',
+        'Current Tertiary rewards:': '三级挑战已获得的奖励',
+        'Note that Tertiary completions are never reset': '三级挑战的完成次数永久保留。',
+        'Starting a challenge resets all Stem Cell content': '开始挑战会重置全部干细胞进度。',
+        "If Omnipotent's base is less than 0, you automatically leave the challenge": '万能干细胞的底数小于 0 时，自动退出挑战。',
+        'Slow down the game by 100x for five (real-time) seconds': '使游戏以 1/100 速度运行 5 秒（现实时间）。',
+        '(shift-click to clear)': '按住 Shift 点击可清除剩余时间',
+        '(2 if time = prime, .8 otherwise)^x': '(秒数为质数时取 2，否则取 0.8)^x',
+        '(2.5 if time = even, .8 otherwise)^x': '(秒数为偶数时取 2.5，否则取 0.8)^x',
+        '(2 if time = odd, .8 otherwise)^x': '(秒数为奇数时取 2，否则取 0.8)^x',
+        '(Tertiary Completions + 1)^x': '(三级挑战完成次数+1)^x',
+        '(3^Tertiary Completions)^x': '(3^三级挑战完成次数)^x',
+        'Up Quark effect^x': '(上夸克效果)^x',
+        'x^sqrt(Cell milestones)': 'x^√细胞里程碑数',
+        'x^Cell milestones': 'x^细胞里程碑数',
+    });
+    // These same rewards appear with numbers in Info and without them on the challenge card.
+    const rewards = [
+        ['Per Cell upgrade log10(log10(Points)) multiplies DNA gain', '每项细胞升级使 DNA 产量乘以 log10(log10(生命点))。'],
+        ['Per completion log10(9+log10(10+Best Tissues)) multiplies Tissue gain', '每完成一次三级挑战，组织产量就乘以 log10(9+log10(10+历史最高组织数))。'],
+        ['Unlock Heart and another Cell buyable', '解锁心脏和一项新的细胞购买项。'],
+        ["Tokens II buyables' cost is ceil(x", '代币 II 购买项的花费变为 ceil(x'],
+        ['Remove Neuroscience base cost and log10(Stem Cells) multiplies Contaminant gain per sqrt(he)', '移除神经科学的基础花费，污染物产量乘以 log10(干细胞)^√(he 等级)。'],
+    ];
+    rewards.forEach(([key, value], index) => {
+        if (!Object.prototype.hasOwnProperty.call(zh.exact, key)) zh.exact[key] = value;
+        zh.exact[(index + 1) + ': ' + key] = (index + 1) + '．' + value;
+    });
+    const extremeReward = 'Per Cell upgrade log10(log10(Points)) multiplies DNA and DNA Science gain';
+    zh.exact[extremeReward] = '每项细胞升级使 DNA 和 DNA 科学产量乘以 log10(log10(生命点))。';
+    zh.exact['1: ' + extremeReward] = '1．' + zh.exact[extremeReward];
+    zh.rules.unshift(
+        [/^(Initial|Current) Cell gain: (\(DNA\/1e\d+\))$/, (_, stage, formula) => '细胞' + (stage === 'Initial' ? '初始' : '当前') + '产量：' + formula],
+        [/^You have spent (.+) in Iota$/, '本轮 ι 小游戏已用时 $1'],
+        [/^Real time left: (.+)$/, '剩余现实时间：$1'],
+        [/^:\s*\*(.+) to Mu and DNA Science gain$/, '：μ 与 DNA 科学产量 ×$1'],
+        [/^Each totipotent adds 1 to DNA effect exponent and N → ΔP's base cost is (.+) but remove N → ΔN$/, '每级全能干细胞使 DNA 效果指数增加 1，N → ΔP 的基础花费变为 $1，并移除 N → ΔN。'],
+    );
+})(globalThis);
+
+/* Token I shop, milestones, coin upgrades and the achievement grid. */
+(function (root) {
+    'use strict';
+    const dictionary = root.LIFE_ZH;
+    const shopNames = {
+        'Radio Waves': '无线电波', 'Microwaves': '微波', 'Infrared': '红外线', 'Visible': '可见光',
+        'Near-ultraviolet': '近紫外线', 'Ultraviolet': '紫外线', 'X-Rays': 'X 射线',
+        'Gamma Rays': '伽马射线', 'UHF Gamma Rays': '超高频伽马射线',
+        'Constant': '常数', 'Logarithmic': '对数', 'Linear': '线性', 'Quadratic': '二次',
+        'Cubic': '三次', 'Polynomial': '多项式', 'Semi-exponential': '半指数',
+        'Exponential': '指数', 'Double-exponential': '双指数',
+    };
+    Object.assign(dictionary.exact, shopNames, {
+        'Flat': '倍率', 'Scaling': '指数加成', 'Old': '旧版', 'Old+': '旧版+', 'Coins': '硬币',
+        'Levels': '等级', 'Effect formula': '效果公式', 'Cost formula': '花费公式',
+        'Shift to see details': '按住 Shift 查看详情', 'Sell-all': '全部出售',
+        'Sell all buyables': '出售所有购买项', '(Both pages)': '（两页均生效）',
+        'Sell all coin upgrades': '清除全部硬币升级', '(Does not give coins back)': '（硬币不会返还）',
+        'Reset for a token': '重置并获得一枚代币',
+        'Current tetrational scaling formula:': '当前的迭代乘方增长公式：',
+        'Each upgrade boosts something different! You can sell upgrades at any time with no cost.': '每项升级都有不同的效果。你可以随时出售升级，全额取回代币。',
+        'Note that selling things that boost decaying resources can cause you to lose resources.': '如果某种资源会衰减，卖掉它的加成升级可能会使你损失该资源。',
+        'You passively gain coins. Hold shift to see upgrade numbers and when upgrades get locked.': '硬币会自动产生。按住 Shift 可查看升级编号以及各项升级的锁定条件。',
+        'At any time you can remove all upgrades, but you do NOT get coins back.': '你可以随时清除全部硬币升级，已经花掉的硬币不会返还。',
+        'Raise Radio Wave effect to the total number of tokens.': '无线电波效果提升至累计代币数次方。',
+        'Raise Microwaves effect to the total number of tokens and keep Hydrogen XI and XII.': '微波效果提升至累计代币数次方，重置时保留氢 XI 和 XII。',
+        'Multiply and then raise UHF Gamma Rays base to the total number of tokens and the autobuyer bulks 10x. Multiply Oxygen and Carbon gain by the number of achievements.': '超高频伽马射线的底数先乘以累计代币数，再提升至累计代币数次方。自动购买器的批量购买量变为 10 倍。氧和碳的收益乘以已完成的成就数。',
+        'Radio Waves and Constant are based on best amount, cube X-Ray effect, and add .05 to color gain exponent': '无线电波和常数按历史最高等级生效，X 射线效果取立方，颜色收益指数增加 0.05。',
+        'Microwaves and Logarithimic are based on best amount, add .01 to Exponential and Semi-exponential, and per milestone keep three Hydrogen upgrades.': '微波和对数按历史最高等级生效，指数与半指数的底数各增加 0.01。每完成一项代币里程碑，重置时可多保留三项氢升级。',
+        'Infrared and Linear are based on best amount, and raise Gamma Ray effect to the number of tokens.': '红外线和线性按历史最高等级生效，伽马射线效果提升至代币数次方。',
+        "Visible and Quadratic are based on best amount, and ln(A Points) multiplies Radio Waves' base.": '可见光和二次按历史最高等级生效，无线电波的底数乘以 ln(A 点数)。',
+        'Near-ultraviolet and Cubic are based on best amount, and A Points': '近紫外线和三次按历史最高等级生效，A 点数',
+        'multipies B Point gain.': '乘入 B 点数收益。',
+        'Ultraviolet and Polynomial are based on best amount, and B Points': '紫外线和多项式按历史最高等级生效，B 点数',
+        'multiplies A Point gain.': '乘入 A 点数收益。',
+        "X-Rays and Semi-exponential are based on best amount, square Oxygen V exponent, and ln(B Points) multiplies Microwaves' base.": 'X 射线和半指数按历史最高等级生效，氧 V 的指数取平方，微波的底数乘以 ln(B 点数)。',
+        'Gamma Rays and Exponential are based on best amount, square Ultraviolet, and keep Oxygen and Carbon upgrades upon token reset.': '伽马射线和指数按历史最高等级生效，紫外线效果取平方，代币重置时保留氧和碳升级。',
+        'UHF Gamma Rays and Double-exponential are based on best amount and unlock an Oxygen upgrade.': '超高频伽马射线和双指数按历史最高等级生效，并解锁一项氧升级。',
+        'Square Oxygen IV, best token buyables are synchronized, and you can bulk 5x more A and B buyables.': '氧 IV 效果取平方，各项代币购买项的历史最高等级同步。A、B 购买项的批量购买量变为 5 倍。',
+        'Total tokens multiply coin gain.': '硬币收益乘以累计代币数。',
+        'Each milestone multiplies Near-ultraviolet base by 1.2.': '每完成一项代币里程碑，近紫外线的底数乘以 1.2。',
+        'ln(tokens)^[tokens-17] multiplies coin gain (capped at 1000).': '硬币收益乘以 ln(代币数)^(代币数−17)，加成上限为 1,000 倍。',
+        'Cube base Oxygen gain': '氧的基础收益取立方。',
+        'Keep upgrades 42, 61, and 62 and add .01 to Cubic base': '重置时保留硬币升级 42、61 和 62，三次的底数增加 0.01。',
+        'Raise Hydrogen XVI to the 1.5': '氢 XVI 的效果提升至 1.5 次方。',
+        'Keep the first six rows of upgrades and add .01 to Cubic base': '重置时保留前六行硬币升级，三次的底数增加 0.01。',
+        'Add .03 to Semi-exponential base': '半指数的底数增加 0.03。',
+        'Add .03 to Exponential base': '指数的底数增加 0.03。',
+        'log10(Carbon)^': 'log10(碳)^',
+        'multiplies Oxygen and unlock a minigame for increasing': '乘入氧的收益，并解锁可提高该指数的小游戏。指数为',
+        "Unlock another possible character and C Point gain 4's ln becomes log2": '解锁另一名可选角色，C 点数收益 IV 中的 ln 变为 log₂。',
+        'Reduce Corn interval to 3': '玉米的生产间隔缩短至 3。',
+        'Reduce Corn interval to 1 and you can gamble after 1 second': '玉米的生产间隔缩短至 1，等待 1 秒即可再下注。',
+        "Remove C Point gain 8's base cost": '移除 C 点数收益 VIII 的基础花费。',
+        'Remove': '移除', "Increase 3's base cost": '增幅 III 的基础花费。',
+        'Formula: [total tokens]': '公式：[累计代币数]',
+        'Formula: max(1,ln(A Points+1))': '公式：max(1, ln(A 点数+1))',
+        'Formula: max(1,ln(B Points+1))': '公式：max(1, ln(B 点数+1))',
+        'Formula: ln(tokens)^[tokens-17]': '公式：ln(代币数)^(代币数−17)',
+        'Current requirement:': '当前条件：',
+        'Add three effective upgrades for Oxygen V': '计算氧 V 效果时额外计入三项升级。',
+        'Cube base Oxygen': '取立方：氧的基础', 'Square base Carbon': '取平方：碳的基础', 'gain': '收益',
+        'Add .01 to Logarithimic base': '对数的底数增加 0.01。',
+        'Tokens multiply Ultraviolet base': '紫外线的底数乘以代币数。',
+        'Add .01 to Quadratic base': '二次的底数增加 0.01。',
+        'Add .01 to Linear': '增加 0.01：线性的', 'Square X-Rays': '取平方：X 射线的', 'base': '底数',
+        'Re-unlock upgrade 21 and 22': '解除升级 21 和 22 的互斥限制。',
+        'Oxygen^ .1 multiplies Carbon gain': '碳收益乘以氧的 0.1 次方。',
+        'Carbon^ .1 multiplies Oxygen gain': '氧收益乘以碳的 0.1 次方。',
+        'Re-unlocks the third row of upgrades': '解除第三行升级的互斥限制。',
+        'Re-unlocks the fifth row of upgrades': '解除第五行升级的互斥限制。',
+        'Allow for the purchase of the second row of Deuterium upgrades': '可以购买第二行氘升级。',
+        'Allow for the purchase of the second row of Atomic Hydrogen upgrades': '可以购买第二行原子氢升级。',
+        'You have one fewer token for token prestige requirements': '计算代币重置门槛时，你的代币数视为少一枚。',
+        'Gain 81x coins and Oxygen': '硬币和氧的收益变为 81 倍。',
+        'Token buyable exponent is .65': '代币购买项的指数变为 0.65。',
+        "C Point Gain 1's log10 is buffed to ln (upgrades in this row are never repealed)": 'C 点数收益 I 中的 log₁₀ 变为 ln。本行升级永久保留。',
+        'You can (automatically) gamble four times a second and apply Cod again': '每秒可自动下注四次，鳕鱼的效果再生效一次。',
+        "C Point gain 6's outer log10 becomes a ln and gain 81x coins": 'C 点数收益 VI 的外层 log₁₀ 变为 ln，硬币收益变为 81 倍。',
+        "C Point gain 6's inner log10 becomes a ln and Unlock a slot base is 10": 'C 点数收益 VI 的内层 log₁₀ 变为 ln，「解锁栏位」的底数变为 10。',
+        'The autobuyer can buy each buyable once per trigger': '自动购买器每次触发时，可将每个购买项各购买一次。',
+        'Start here!': '从这里开始！', 'You get one': '这一行', 'on this row.': '只能选一项。',
+        'An old silent pond /': '古池寂寂，', 'A frog jumps into': '一蛙跃入', 'the pond— /': '池中——',
+        'Splash! Silence': '扑通一声，', 'again.': '复归于静。', 'by Matsuo Bashō': '松尾芭蕉',
+        'Tau': 'τ', 'Rhenium': '铼', 'Electron': '电子', 'Fluorine': '氟', 'Lithium': '锂', 'Iron': '铁',
+        'The Easter': '彩蛋', 'Egg is here.': '就在这里。', 'Once Upon': '很久', 'A Time': '以前，',
+        'In a galaxy': '在一个星系里，', 'rather near': '离这里', 'here...': '相当近……',
+        'Hide the top row': '隐藏最上方一行', 'Shift: Hides top layers until an unfinished layer': '按住 Shift 可连续隐藏顶部已完成的行，直到遇到尚未完成的一行。',
+        'Show a row': '显示一行', 'Shift: Show all rows': '按住 Shift 可显示所有行。',
+        'Click': '点击', 'Introduction': '游戏简介', 'Welcome to TREE OF LIFE!': '欢迎来到《生命树》！',
+        'There are six pieces of information you should be aware of:': '开始前，有六件事值得了解。',
+        'First, this game has (currently) three modes, Easy, Hard, and Extreme, each having a different effect. To access and select modes go to the info tab (the blue i in the top left corner) and click "Show mod selection tab", though it is recommended to play normal mode first.': '一、当前有简单、困难和极限三种可选模式，各自会改变游戏规则。打开左上角蓝色 i 的信息页，点击「显示模式选择页」即可切换。初次游玩建议从普通模式开始。',
+        'Second, the game is balanced around 60 to 250 second waits (at most), so if you find yourself waiting longer than that for seemingly no reward, try something else!': '二、游戏中的等待通常为 60 至 250 秒。如果等了更久仍没有明显收获，可以试试其他玩法。',
+        'Third, there is a save bank. View it by going to the info tab and clicking "Show built in saves" and scrolling down.': '三、游戏提供内置存档。打开信息页，点击「显示内置存档」，再向下滚动即可查看。',
+        'Fourth, this game is designed to be played on a computer on Google Chrome. If this does not apply to you there might be some bugs or other issues you run into.': '四、游戏以电脑端 Google Chrome 为开发环境。使用其他设备或浏览器时可能会遇到显示或运行问题。',
+        'Fifth, there are ways to force toggle shift and control for seeing various details in the info tab.': '五、信息页可以锁定 Shift 或 Ctrl 键，以便查看各种详细信息。',
+        'Finally, you can click and drag to buy lots of upgrades at once!': '六、按住鼠标拖过多项升级，就能一次买下它们。',
+    });
+    const effectTargets = {
+        'Life Point': '生命点收益', 'Hydrogen': '氢收益', 'Atomic Hydrogen': '原子氢收益',
+        'Deuterium': '氘收益', 'Carbon': '碳收益', 'Oxygen': '氧收益', 'A Point': 'A 点数收益', 'B Point': 'B 点数收益',
+        'Color Production': '颜色产量', 'Color Production Exponent': '颜色产量指数',
+        'Stem Cells and Cells': '干细胞与细胞收益', 'Omnipotent base': '万能购买项底数',
+        'shRNA base': 'shRNA 底数', 'crRNA': 'crRNA', '𝛾 → ∂β base': '𝛾 → ∂β 的底数',
+    };
+    const achievementResources = {
+        'Hydrogen': '氢', 'Atomic Hydrogen': '原子氢', 'Deuterium': '氘', 'Carbon': '碳', 'Oxygen': '氧',
+        'token': '枚代币', 'tokens': '枚代币', 'Tokens': '枚代币', 'Token II': '枚代币 II',
+        'Nitrogen': '氮', 'Phosphorus': '磷', 'µ': 'µ', 'lives': '生命', 'Amino Acids': '氨基酸',
+        'Protein': '蛋白质', 'DNA': 'DNA', 'Cell': '个细胞', 'Cells': '个细胞', 'Stem Cells': '个干细胞',
+        'Mu': 'μ', 'Lambda': 'λ', 'Kappa': 'κ', 'Iota': 'ι',
+        'Tissue upgrade': '项组织升级', 'Tissue upgrades': '项组织升级', 'Organ': '个器官', 'Organs': '个器官',
+        'Oxygenated Blood': '含氧血', 'Contaminants': '污染物', 'Air': '空气', 'Energy': '能量',
+        'Animal': '只动物', 'Animals': '只动物', 'Genes': '基因', 'Chromosome': '条染色体', 'Chromosomes': '条染色体',
+        'Nucleuse': '个细胞核', 'Nucleuses': '个细胞核', 'Species': '个物种', 'Ecosystem': '个生态系统',
+        'Ecosystems': '个生态系统', 'Plant upgrade': '项植物升级', 'Plant upgrades': '项植物升级', 'Plants': '株植物',
+        'thought': '个想法', 'thoughts': '个想法',
+    };
+    const achResourcesPattern = new RegExp('^Get (a|an|[\\d.,eE+^−-]+) (' + Object.keys(achievementResources).join('|') + ')$');
+    const effectPattern = new RegExp('^: ([*^+])(\\S+) to (' + Object.keys(effectTargets).join('|') + ')$');
+    const numerals = {
+        one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9,
+        ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16,
+        seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50,
+        sixty: 60, seventy: 70, eighty: 80, ninety: 90,
+    };
+    const word = '(?:' + Object.keys(numerals).join('|') + ')';
+    const numberName = new RegExp('^' + word + '(?:[ -](?:' + word + '|Hundred|Thousand|and))*$', 'i');
+    function achievementNumber(name) {
+        let total = 0;
+        let part = 0;
+        for (const token of name.toLowerCase().split(/[ -]/)) {
+            if (token === 'hundred') part *= 100;
+            else if (token === 'thousand') { total += part * 1000; part = 0; }
+            else if (token !== 'and') part += numerals[token];
+        }
+        return '第 ' + (total + part) + ' 项';
+    }
+    Object.assign(dictionary.exact, {
+        'Get a life :(': '获得 1 生命 :(', 'Need Respec': '需要重选升级',
+        'Formula: (1+coins)': '公式：(1+硬币数)',
+    });
+    Object.assign(dictionary.terms, { tokens: '代币', token: '代币', coins: '硬币' });
+    dictionary.rules.unshift(
+        [effectPattern, (_, op, value, resource) => '：' + effectTargets[resource] + ({ '*': ' × ', '^': ' ^ ', '+': ' + ' })[op] + value],
+        [/^Reset for a token \((.+)\)$/, '重置并获得一枚代币（累计 $1 枚）'],
+        [/^([\d.,eE+^-]+) total tokens$/, '累计获得 $1 枚代币'],
+        [/^The synchronized amount is currently (\S+) levels\. You have (\S+) total tokens\.$/, '同步等级为 $1。已累计获得 $2 枚代币。'],
+        [/^You are currently gaining (\S+) coins per second\.$/, '你每秒获得 $1 硬币。'],
+        [/^Formula: (\S+)\/\(1\+coins\)$/, '公式：$1/(1+硬币数)'],
+        [/^(\S+\^\S+) because$/, '$1，因为'],
+        [/^Upgrade (\d+)$/, '升级 $1'], [/^Locks [Uu]pgrades? (\d+)$/, '会锁定升级 $1'],
+        [/^Locks upgrades (\d+) and (\d+)$/, '会锁定升级 $1 和 $2'],
+        [/^You have completed the first ([\d,]+) rows$/, '你已完成前 $1 行成就。'],
+        [achResourcesPattern, (_, amount, resource) => '获得 ' + (/^an?$/.test(amount) ? '1' : amount) + ' ' + achievementResources[resource]],
+        [/^Get a (C\d+) Gem$/, '获得一颗 $1 宝石'],
+        [/^Get ([\d,]+) Dilation completions$/, '完成 $1 次「膨胀」挑战'],
+        [/^Get ([\d,]+) Chromosomeless\? completions?$/, '完成 $1 次「无染色体？」挑战'],
+        [/^Get ([\d,]+) Ecosystem challenges$/, '完成 $1 次生态系统挑战'],
+        [/^Get (a|[\d,]+) (Species|Human) resets?$/, (_, count, layer) => '完成 ' + (count === 'a' ? '1' : count) + ' 次' + (layer === 'Human' ? '人类' : '物种') + '重置'],
+        [/^(?:Complete|Get) (Anti-(?:Hydrogen|Minigame|Carbon|Oxygen|Nitrogen|Inflammatory|Omega|Psi|Chi|Phi|Upsilon|Tau|Sigma|Rho))$/, (_, challenge) => '完成「' + (dictionary.exact[challenge] || challenge) + '」挑战'],
+        [numberName, achievementNumber]
+    );
+})(typeof window === 'undefined' ? globalThis : window);
+
+/* Shared overlay, information page, settings, and save management. */
+(function (root) {
+    'use strict';
+    const zh = root.LIFE_ZH;
+    Object.assign(zh.exact, {
+        'Introduction': '入门指南',
+        'Show info tab': '查看游戏说明', 'Show mod selection tab': '选择游戏模式',
+        'Enter Modes:': '选择模式', 'Toggles:': '操作设置', 'Others:': '其他操作',
+        'The Modding Tree': '游戏框架 The Modding Tree', 'by Acamaeda': '作者：Acamaeda',
+        'The Prestige Tree made by Jacorb and Aarex': '《The Prestige Tree》由 Jacorb 和 Aarex 制作',
+        'Thank you to': '感谢', 'for letting me use his multi save code!': '授权使用多存档代码。',
+        'for the idea for the Organ layer!': '提出器官层的构想。',
+        'for a specific and accurate bug report on "autobuying"': '详细报告了自动购买功能的问题，',
+        'buyables and helping to subsequently fix.': '并协助修复。',
+        'for suggesting Taxonomy ranks and the general idea.': '提出分类学玩法及分类阶元的构想。',
+        'Generally applicable': '通用操作', 'Jump to locations': '跳转页面', 'Prestige': '重置', 'Other': '其他操作',
+        ',: Move one tab to the left': '逗号键：上一标签页', '.: Move one tab to the right': '句号键：下一标签页',
+        'Left Arrow: Move one tab to the left': '←：上一标签页', 'Right Arrow: Move one tab to the right': '→：下一标签页',
+        'Shift+,: Move all the way to the left': 'Shift＋逗号键：跳到首个标签页',
+        'Shift+.: Move all the way to the right': 'Shift＋句号键：跳到末个标签页',
+        'Control+S: Save': 'Ctrl＋S：保存', 'Shift+Control+S: Save': 'Shift＋Ctrl＋S：保存',
+        'Shift+Control+E: Force endgame': 'Shift＋Ctrl＋E：强制进入结局', 'Space: Toggle Pause': '空格键：暂停或继续',
+        'B: Buy Taxonomy level': 'B：提升分类等级', 'Shift+B: Buy Taxonomy buyable x5': 'Shift＋B：购买 5 次分类升级',
+        'G: Load Taxonomy State': 'G：载入分类配置', 'H: Save Taxonomy state': 'H：保存分类配置',
+        'G: Gamble': 'G：下注', 'S: Sell token buyables (only if on said tab)': 'S：出售代币购买项（仅在代币页生效）',
+        'V: Start Customizable': 'V：开始自定义挑战',
+        'Previous': '上一', 'Next': '下一', 'page': '页', '(Shift 5x)': '（按住 Shift 翻 5 页）',
+        'EXTREME': '极限模式', 'NORMAL': '普通模式',
+        'Click anywhere outside this popup to make it disappear.': '点击窗口外的任意位置即可关闭。',
+        'Note that changing any save in any way will save the game.': '对任何存档进行更改时，游戏都会自动保存。',
+        'Load': '载入', 'Rename': '重命名', 'Delete': '删除', 'New Save': '新建存档', 'Enter save name:': '请输入存档名称：',
+        'Would you like to apply that to this save [cancel] or create a new save [okay]?': '选择“取消”将模式应用到当前存档；选择“确定”将新建存档。',
+        'Theme: aqua': '主题：水蓝', 'Theme: Aqua': '主题：水蓝', 'Theme: Default': '主题：默认',
+        'Infinite Time': '无限时间', 'For the next': '接下来的', 'real seconds,': '（现实时间）内，',
+        'the game will tick 100x slower': '游戏以原速的 1/100 运行。',
+        'You are past endgame,': '你已超过当前版本的终点，', 'and the game might break here.': '继续游玩可能遇到异常。',
+        'Congratulations! You have reached the end of this patch! More content is to come...': '恭喜！你已完成当前版本的内容，后续还有更新……',
+        'DNA resets (in order) Amino Acid content, Life content,': 'DNA 重置会依次清除氨基酸进度、生命进度，',
+        'the last two rows of Phosphorus and µ upgrades.': '以及磷和 μ 的最后两排升级。',
+        'For unlocking DNA permanently keep Nitrogen, Phosphorus,and µ content': '解锁 DNA 后，在此前各层重置时会永久保留氮、磷和 μ 的进度，',
+        'on all prior resets except for the final two rows of Phosphorus and µ upgrades.': '但磷和 μ 的最后两排升级仍会重置。',
+        'Cell resets (in order) DNA content, Amino Acid content, Life buyables and gems.': '细胞重置会依次清除 DNA 进度、氨基酸进度、生命购买项和宝石。',
+        'Note that Anti- challenges are never reset.': '反挑战的进度会永久保留。',
+        'For unlocking Cells permanently keep Dilation completions': '解锁细胞后会永久保留膨胀挑战的通关次数，',
+        'add 10 to base Life Point gain, and gems from C55 and easier challenges.': '生命点基础产量增加 10，并永久保留 C55 及更低难度挑战的宝石。',
+        'Additionally, you permanently autobuy tokens and Radio Waves.': '同时永久开启代币和无线电波的自动购买。',
+        'Entering a minigame unlocks a tab for said minigame.': '进入一个小游戏时，会解锁对应的标签页。',
+        'The only thing kept upon resetting a minigame is upgrades, unless otherwise stated.': '除非另有说明，小游戏重置时只会保留升级。',
+        'Initially there is a 60 second timer for the minigame,': '小游戏最初限时 60 秒，',
+        'at which point your progress is reset and you are kicked out of the tab.': '时间到后会重置进度，并自动退出该标签页。',
+        'Your total resource gain in each minigame is kept track of, and the basis of some upgrades.': '游戏会记录各小游戏的累计资源收益，部分升级的效果取决于这个数值。',
+        'log10(10+Stem cells) multiplies Cells and all minigame gain': '细胞和所有小游戏资源的收益乘以 log10(10 + 干细胞数)。',
+        'Current Tertiary rewards:': '当前三级挑战奖励',
+        '1: Per Cell upgrade log10(log10(Points)) multiplies DNA gain': '1. 每项细胞升级都使 DNA 收益乘以 log10(log10(生命点))。',
+        '2: Per completion log10(9+log10(10+Best Tissues)) multiplies Tissue gain': '2. 每通关一次，组织收益就乘以 log10(9 + log10(10 + 历史最高组织数))。',
+        '3: Unlock Heart and another Cell buyable': '3. 解锁心脏和另一项细胞购买项。',
+        "4: Tokens II buyables' cost is ceil(x": '4. 代币 II 购买项的价格改为 ceil(x',
+        '5: Remove Neuroscience base cost and log10(Stem Cells) multiplies Contaminant gain per sqrt(he)': '5. 移除神经科学的基础花费。每有 1 单位 sqrt(he)，污染物收益就乘以 log10(干细胞数)。',
+        'Note that Tertiary completions are never reset': '三级挑战的通关次数会永久保留。',
+    });
+
+    const units = { 'µs': '微秒', ms: '毫秒', s: '秒', m: '分', h: '小时', d: '天', y: '年' };
+    function duration(value) {
+        if (value === 'Infinite Time') return '无限时间';
+        return value.replace(/(\d)(µs|ms|[smhdy])(?=\s|$)/g, (_, n, unit) => n + ' ' + units[unit]);
+    }
+    const flags = { S: 'Shift', C: 'Ctrl', U: '动态色彩', '¬A': '方向键关闭', '¬P': '空格暂停关闭' };
+    function lastSave(_, elapsed, markers, tickLabel, tickValue) {
+        let result = '距上次保存 ' + duration(elapsed);
+        if (markers) result += '（' + markers.split(/,\s*/).map(key => flags[key] || key).join('、') + '）';
+        if (tickValue) return result + ' · 每步耗时 ' + tickValue + ' 毫秒';
+        // The game highlights slow ticks in a separate, numeric-only DOM node.
+        if (tickLabel) result += ' · 每步耗时（毫秒）：';
+        return result;
+    }
+    const destinations = {
+        achievements: '成就', changelog: '更新日志', minigames: '小游戏', tokens: '代币',
+        Researchers: '研究员', Humans: '人类', Chemistry: '化学', Ecosystems: '生态系统',
+    };
+    // These are publisher-supplied checkpoint labels, used only on import buttons
+    // and their confirmation dialogs. Slot names and import keys stay untouched.
+    const checkpoints = {
+        'One Coin upgrade': '1 项硬币升级', 'B minigame': '小游戏 B', 'B complete': '小游戏 B 已完成',
+        'A into B complete': '从 A 进入 B 并完成', 'CO unlocked': '已解锁碳和氧', 'Cell minigames': '细胞小游戏',
+        'Chromosomeless?': '无染色体？', 'Group 3 unlock': '解锁第 3 组', 'Early Chem': '化学初期',
+        'Organ Science': '器官科学', 'Best Mu': 'μ 历史最高值', 'Cells on reset': '重置可得细胞',
+        'Total Tissues': '累计组织', 'Token 2': '代币 II', 'Lung XXII': '肺 XXII',
+        'Amino': '氨基酸', 'mu': 'μ', 'token': '代币', 'tokens': '代币', 'Points': '生命点', 'Researchers': '研究员',
+        'anti- challenges': '反挑战', 'Nitrogen challenge completions': '次氮挑战通关',
+    };
+    const preLayer = {
+        amino: '氨基酸', animal: '动物', cell: '细胞', cells: '细胞', dna: 'DNA', ecosystem: '生态系统',
+        human: '人类', life: '生命', nitrogen: '氮', nucleus: '细胞核', organ: '器官', phosphorus: '磷',
+        protein: '蛋白质', researcher: '研究员', species: '物种', tissue: '组织',
+    };
+    function checkpoint(name) {
+        const split = name.match(/^([\d.,/ek]*\d[\d.,/ek]*) (.+)$/i);
+        if (split) return split[1] + ' ' + checkpoint(split[2]);
+        if (checkpoints[name]) return checkpoints[name];
+        const before = name.match(/^Pre[- ](.+)$/i);
+        if (before) return '解锁' + (preLayer[before[1].toLowerCase()] || before[1]) + '前';
+        const t = root.LifeI18n.translate;
+        return t(name
+            .replace(/^Nitrogen (.+) [Tt]okens$/, '氮、$1 枚代币')
+            .replace(/^B \+ (.+) A Points$/, '小游戏 B、$1 A 点数')
+            .replace(/^([A-E]) Points? unlocked$/, '已解锁 $1 点数')
+            .replace(/^([A-E]) Points?$/, '$1 点数')
+            .replace(/^(C\d+) Gems$/, '$1 宝石')
+            .replace(/^(\S+) [Rr]esets?$/, (_, layer) => (layer === 'P' ? '磷' : preLayer[layer.toLowerCase()] || t(layer)) + '重置')
+            .replace(/^(\S+) upgrades$/, (_, layer) => (preLayer[layer.toLowerCase()] || t(layer)) + '升级')
+            .replace(/^(\S+) [Cc]hallenges$/, (_, layer) => t(layer) + '挑战')
+            .replace(/^(\S+) completions?$/, (_, challenge) => '次' + t(challenge) + '通关'));
+    }
+    const modes = { hard: '困难', extreme: '极限', easy: '简单' };
+    zh.rules.unshift(
+        [/^multiplying Life and Protein gain by (.+?) and Amino Acid gain by (.+)\.$/, '生命与蛋白质收益乘以 $1，氨基酸收益乘以 $2。'],
+        [/^multiplying Life, Protein, and Amino Acid gain by (.+)\.$/, '生命、蛋白质与氨基酸收益均乘以 $1。'],
+        [/^multiplying DNA, Life, and Protein gain and exponentiating Phosphorus gain by (.+)\.$/, 'DNA、生命和蛋白质收益均乘以 $1，磷收益取 $1 次方。'],
+        [/^You are gaining (.+) DNA per second$/, '每秒获得 $1 DNA'],
+        [/^You are getting (.+) (Mu|Lambda|Kappa|Iota) per second$/, (_, amount, resource) => '每秒获得 ' + amount + ' ' + zh.exact[resource]],
+        [/^You have spent (.+) in Iota$/, (_, elapsed) => '本次 Iota（ι）小游戏已用时 ' + duration(elapsed)],
+        [/^Currently you are gaining (.+) Stem Cells\/s$/, '每秒获得 $1 干细胞'],
+        [/^You have done (.+) (DNA|Cell) resets?$/, (_, count, layer) => '已完成 ' + count + ' 次' + (layer === 'DNA' ? ' DNA ' : '细胞') + '重置'],
+        [/^Cell gain is capped at (.+)$/, '细胞收益上限为 $1'],
+        [/^(Initial|Current) (DNA|Cell) gain: (.+)$/, (_, when, resource, formula) =>
+            (when === 'Initial' ? '初始' : '当前') + (resource === 'DNA' ? ' DNA ' : '细胞') + '收益：' + formula.replace('Animal upgrades', '动物升级数')],
+        [/^Cell effect: (.+)$/, '细胞效果：$1'],
+        [/^Last save was: (.+?) ago\.(?:\s*\(([^)]+)\))?(?:\s*(ms\/tick\s*=)(?:\s*(\S+))?)?$/, lastSave],
+        [/^Time Played: (.+)$/, (_, elapsed) => '游玩时间：' + duration(elapsed)],
+        [/^Offline Time: (.+)$/, (_, elapsed) => '离线时间：' + duration(elapsed)],
+        [/^It took you (.+) to beat the game\.$/, (_, elapsed) => '通关用时：' + duration(elapsed)],
+        [/^Dev Speed: (.+)x$/, '开发者速度倍率：$1×'],
+        [/^Dilation exponent is currently 1\/(.+)$/, '当前膨胀指数：1/$1'],
+        [/^Made by (.+)$/, '游戏作者：$1'],
+        [/^Page (\d+) \/ (\d+)$/, '第 $1 页，共 $2 页'],
+        [/^Import '(.+)' save$/, (_, name) => '导入“' + checkpoint(name) + '”存档'],
+        [/^Are you sure you want to import the '(.+)' save\?$/, (_, name) => '确定导入“' + checkpoint(name) + '”存档吗？'],
+        [/^(?:You are already in (extreme|hard) mode, this is not advised\.)?Are you sure you want to enter (hard|extreme|easy) mode\? This cannot be undone\.$/,
+            (_, current, next) => (current ? '当前已处于' + modes[current] + '模式，不建议叠加模式。' : '') + '确定进入' + modes[next] + '模式吗？此操作无法撤销。'],
+        [/^((?:Shift\+|Control\+)?[A-Z0-9]): (Go to|Reset for) (.+)$/, (_, key, action, name) =>
+            key.replace('Control', 'Ctrl').replace('+', '＋') + '：' + (action === 'Go to' ? '前往' : '重置获得') +
+            (destinations[name] || root.LifeI18n.translate(name))],
     );
 })(typeof window === 'undefined' ? globalThis : window);
 
@@ -2108,6 +3219,7 @@
     function translate(text) {
         if (language !== 'zh-CN' || typeof text !== 'string' || !/[A-Za-z]/.test(text)) return text;
         const key = text.trim().replace(/\s+/g, ' ');
+        if (/^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+$/.test(key)) return text;
         let result;
         if (own(dictionary.exact, key)) result = dictionary.exact[key];
         else {
@@ -2183,11 +3295,24 @@
         }
         if (node.children) node.children.forEach(child => translateVNode(child, component));
     }
+    // Standard upgrades end in two line breaks followed by a price and a currency.
+    // Group those existing nodes so the footer can align across cards of different lengths.
+    function layoutUpgrade(vnode, component) {
+        const content = vnode?.children?.[0];
+        const children = content?.children;
+        if (!children) return;
+        const cost = children.findIndex(child => /^\s*Cost:/.test(child.text || ''));
+        if (cost < 2 || children[cost - 1].tag !== 'br' || children[cost - 2].tag !== 'br') return;
+        const footer = component.$createElement('span', { staticClass: 'life-card-cost' }, children.slice(cost));
+        content.data = Object.assign({}, content.data, { staticClass: 'life-upgrade-content' });
+        content.children = [...children.slice(0, cost - 2), footer];
+    }
     function installRender() {
         const render = this.$options.render;
         if (!render || render.lifeTranslated) return;
         function localizedRender() {
             const vnode = render.apply(this, arguments);
+            if (this.$options.name === 'upgrade') layoutUpgrade(vnode, this);
             translateVNode(vnode, this);
             return vnode;
         }
@@ -2244,6 +3369,12 @@
     }
     function mountControls() {
         if (document.getElementById('life-controls')) return;
+        if (!document.querySelector('meta[name="viewport"]')) {
+            const viewport = document.createElement('meta');
+            viewport.name = 'viewport';
+            viewport.content = 'width=device-width, initial-scale=1';
+            document.head.appendChild(viewport);
+        }
         const toolbar = document.createElement('div');
         toolbar.id = 'life-controls';
         toolbar.setAttribute('role', 'group');

@@ -164,6 +164,41 @@ test('font sizes accept only supported display settings', () => {
     api.setTextSize(5);
     assert.equal(api.textSize, 1.12);
 });
+
+test('new-game hydrogen cards, production, loss and unlock requirements render complete sentences', () => {
+    const t = runtime().translate;
+    assert.equal(t('You are gaining 2.12 Hydrogen per second'), '每秒产生 2.12 氢');
+    assert.equal(t('You are losing 1.00% of your Hydrogen per second'), '每秒损失现有氢的 1.00%');
+    assert.match(t('ln([best Hydrogen]) multiplies Life Point gain'), /生命点.*ln\(氢的历史最高量\)/);
+    assert.match(t('Each upgrade adds 1 to the Hydrogen gain formula maximum'), /氢.*上限.*1/);
+    const hint = t('Next upgrade: Hydrogen III — unlocks after (purchase Hydrogen II or Tokens milestone 2 (3 total tokens)).');
+    assert.match(hint, /氢 III.*购买.*氢 II.*或.*代币里程碑 2（累计获得 3 枚代币）/);
+    assert.doesNotMatch(hint, /tokens|purchase|milestone/i);
+    assert.equal(t('player.tokens.points'), 'player.tokens.points');
+});
+
+test('all six paragraphs emitted by the opening guide have Chinese text', () => {
+    const source = fs.readFileSync(path.join(root, 'next/js/layers.js'), 'utf8');
+    const start = source.indexOf('addLayer("h",');
+    assert.notEqual(start, -1);
+    const h = source.slice(start, source.indexOf('addLayer(', start + 10));
+    let layer;
+    vm.runInNewContext(h, {
+        addLayer: (_, data) => { layer = data; }, br: '<br>', br2: '<br><br>', makeRed: text => '<b>' + text + '</b>',
+        decimalZero: 0, decimalOne: 1, decimalTwo: 2, decimalThree: 3, decimalFour: 4,
+        decimalFive: 5, decimalTen: 10,
+    });
+    const box = Object.values(layer.infoboxes).find(box => box.title === 'Introduction');
+    const paragraphs = box.body().split(/<[^>]*>/).map(text => text.trim())
+        .filter(text => /^(First|Second|Third|Fourth|Fifth|Finally),/.test(text));
+    assert.equal(paragraphs.length, 6);
+    const t = runtime().translate;
+    const en = runtime('en').translate;
+    for (const [index, paragraph] of paragraphs.entries()) {
+        assert.ok(t(paragraph).startsWith('一二三四五六'[index] + '、'), t(paragraph));
+        assert.equal(en(paragraph), paragraph);
+    }
+});
 test('Anti- challenge restrictions keep their exact Dilation exponent', () => {
     const t = runtime().translate;
     assert.equal(t('Dilation at 110 completions and subtract .26 from the Dilation exponent'), '以完成 110 次的膨胀挑战为基础，膨胀指数再减少 .26');

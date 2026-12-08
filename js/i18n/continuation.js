@@ -29,9 +29,17 @@
             'completions of': '完成次数：', 'effect of Gem': '宝石效果：',
             ' and ': ' 且 ', ' or ': ' 或 ', 'best': '历史最高', 'total': '累计',
         };
-        const description = condition.replace(/ and | or |\b(more than|at least|less than|at most|exactly|purchase|unlock|complete|milestones?|resets|upgrades purchased|levels of|completions of|effect of Gem|best|total)\b/g, word => labels[word]);
+        // Milestone requirements use lowercase resource names even when their layer
+        // is capitalized. Keep the amount intact, including large-number notation.
+        const description = condition
+            .replace(/\b([\d.,eE+^-]+) total tokens\b/gi, '累计获得 $1 枚代币')
+            .replace(/\bTokens? milestone (\d+)\b/gi, '达成代币里程碑 $1')
+            .replace(/ and | or |\b(more than|at least|less than|at most|exactly|purchase|unlock|complete|milestones?|resets|upgrades purchased|levels of|completions of|effect of Gem|best|total)\b/g, word => labels[word])
+            .replace(/(购买|解锁|完成) /g, '$1').replace(/ ?\(/g, '（').replace(/\)/g, '）');
         return '下一项' + (kind === 'upgrade' ? '升级' : '购买项') + (elsewhere ? '（其他分区）' : '')
-            + '：' + root.LifeI18n.translate(title) + '。解锁条件：' + description;
+            + '：' + root.LifeI18n.translate(title) + '。解锁条件：' + (
+                condition.startsWith('(') && condition.endsWith(')') ? description.slice(1, -1) : description
+            );
     }
     zh.rules.unshift(
         [/^Next (upgrade|buyable)( in another section)?: (.+?) — unlocks after (.+)\.$/, unlockHint]

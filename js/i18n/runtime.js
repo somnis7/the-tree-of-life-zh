@@ -29,6 +29,7 @@
     function translate(text) {
         if (language !== 'zh-CN' || typeof text !== 'string' || !/[A-Za-z]/.test(text)) return text;
         const key = text.trim().replace(/\s+/g, ' ');
+        if (/^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+$/.test(key)) return text;
         let result;
         if (own(dictionary.exact, key)) result = dictionary.exact[key];
         else {
@@ -104,11 +105,24 @@
         }
         if (node.children) node.children.forEach(child => translateVNode(child, component));
     }
+    // Standard upgrades end in two line breaks followed by a price and a currency.
+    // Group those existing nodes so the footer can align across cards of different lengths.
+    function layoutUpgrade(vnode, component) {
+        const content = vnode?.children?.[0];
+        const children = content?.children;
+        if (!children) return;
+        const cost = children.findIndex(child => /^\s*Cost:/.test(child.text || ''));
+        if (cost < 2 || children[cost - 1].tag !== 'br' || children[cost - 2].tag !== 'br') return;
+        const footer = component.$createElement('span', { staticClass: 'life-card-cost' }, children.slice(cost));
+        content.data = Object.assign({}, content.data, { staticClass: 'life-upgrade-content' });
+        content.children = [...children.slice(0, cost - 2), footer];
+    }
     function installRender() {
         const render = this.$options.render;
         if (!render || render.lifeTranslated) return;
         function localizedRender() {
             const vnode = render.apply(this, arguments);
+            if (this.$options.name === 'upgrade') layoutUpgrade(vnode, this);
             translateVNode(vnode, this);
             return vnode;
         }
@@ -165,6 +179,12 @@
     }
     function mountControls() {
         if (document.getElementById('life-controls')) return;
+        if (!document.querySelector('meta[name="viewport"]')) {
+            const viewport = document.createElement('meta');
+            viewport.name = 'viewport';
+            viewport.content = 'width=device-width, initial-scale=1';
+            document.head.appendChild(viewport);
+        }
         const toolbar = document.createElement('div');
         toolbar.id = 'life-controls';
         toolbar.setAttribute('role', 'group');
