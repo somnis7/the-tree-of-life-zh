@@ -3,9 +3,16 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-function runtime() {
-    const context = vm.createContext({ localStorage: { getItem: () => null } });
-    for (const file of ['zh-CN.js', 'progression.js', 'molecular.js', 'organs.js', 'runtime.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/i18n', file), 'utf8'), context);
+const root = path.join(__dirname, '..');
+const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const scripts = Array.from(page.matchAll(/<script\s+src="(js\/i18n\/[^"]+\.js)"/g),
+    ([, src]) => new vm.Script(fs.readFileSync(path.join(root, src), 'utf8'), { filename: src }));
+
+function runtime(language = 'zh-CN') {
+    const context = vm.createContext({
+        localStorage: { getItem: key => key === 'life-translation-language' ? language : null },
+    });
+    for (const script of scripts) script.runInContext(context);
     return context.LifeI18n;
 }
 
@@ -28,6 +35,56 @@ test('organ milestones preserve counters and distinguish costs from effects', ()
     assert.equal(t('sqrt(1+C)'), 'sqrt(1+C)');
     assert.equal(t('player.or.deoxygenated_blood.points'), 'player.or.deoxygenated_blood.points');
 });
+
+test('kidney upgrades keep filtering side and exponent distinct', () => {
+    const t = runtime().translate;
+    const left = t('Autobuy gonna and if you are filtering from your left kidney then gain ^1.001 Stem Cells');
+    assert.match(left, /左肾/);
+    assert.match(left, /干细胞/);
+    assert.match(left, /1\.001/);
+    const right = t('Autobuy make and if you are filtering from your right kidney then raise base Cell gain ^(99/98)');
+    assert.match(right, /右肾/);
+    assert.match(right, /细胞/);
+    assert.match(right, /99\s*\/\s*98/);
+});
+
+test('Kidney XV preserves the underlined letters identifying its intestinal buyable', () => {
+    const underline = { tag: 'u', children: [{ text: 'TES' }] };
+    const description = { tag: 'bdi', children: [
+        { text: 'in' }, underline,
+        { text: 'tine effect multiplies Air gain and per Organ upgrade Energy/1e200 multiplies Contaminant gain' },
+    ] };
+    runtime().translateVNode(description);
+    assert.equal(description.children[0].text, 'in');
+    assert.deepEqual(description.children[1], { tag: 'u', children: [{ text: 'TES' }] });
+    assert.match(description.children[2].text, /^tine.*空气.*污染物.*1e200/);
+});
+
+test('air challenge unlocks and intestinal production show full formatted amounts in both languages', () => {
+    const zh = runtime().translate;
+    const en = runtime('en').translate;
+    const amount = '1.23e4,567';
+    const gain = `Amount gain/s: ${amount}`;
+    const unlock = `Get ${amount} Air to unlock the next challenge`;
+    assert.ok(zh(unlock).includes(amount));
+    assert.match(zh(unlock), /空气/);
+    assert.match(zh(unlock), /解锁/);
+    assert.ok(zh(gain).includes(amount));
+    assert.doesNotMatch(zh(gain), /Amount|gain/);
+    assert.match(zh(gain), /秒|\/s/);
+    assert.equal(en(unlock), unlock);
+    assert.equal(en(gain), gain);
+});
+
+test('late organ milestone keeps the normal-mode Token II cost formula', () => {
+    const source = 'Reward: If you are filtering from your left Kidney then raise Cell gain ^(99/98) and Token II via Cell cost formula is 10^10^(5+x/40).';
+    const translated = runtime().translate(source);
+    assert.match(translated, /左肾/);
+    assert.match(translated, /99\s*\/\s*98/);
+    assert.ok(translated.includes('10^10^(5+x/40)'));
+    assert.doesNotMatch(translated, /cost formula/);
+});
+
 test('exact terms stay distinct and include the English names', () => {
     const t = runtime().translate;
     assert.equal(t('Totipotent'), '全能 Totipotent');
