@@ -85,6 +85,31 @@ test('late organ milestone keeps the normal-mode Token II cost formula', () => {
     assert.doesNotMatch(translated, /cost formula/);
 });
 
+test('continuation unlock hints retain current thresholds and operators', () => {
+    const t = runtime().translate;
+    const hint = t('Next upgrade in another section: Plants XVI — unlocks after (at least 1174 Chromosomes or more than 5e521 Animals).');
+    for (const phrase of ['植物', '其他分区', '至少 1174', '染色体', '或', '超过 5e521', '动物']) {
+        assert.ok(hint.includes(phrase), hint);
+    }
+});
+
+test('plant stems and stem cells have different titles', () => {
+    const api = runtime();
+    assert.equal(api.translate('Stem'), '干细胞');
+    const context = vm.createContext({ tmp: { pl: { buyables: { 13: { title: 'Stem' } } } } });
+    for (const script of scripts) script.runInContext(context);
+    const title = { tag: 'h2', data: { domProps: { innerHTML: 'Stem' } } };
+    context.LifeI18n.translateVNode(title, { $options: { name: 'buyable' }, layer: 'pl', data: 13 });
+    assert.equal(title.data.domProps.innerHTML, '茎 Stem');
+});
+
+test('game-generated headers translate the effect and preserve the milestone number', () => {
+    const t = runtime().translate;
+    assert.equal(t(', raising effective Biomass to the 3.813-th power'), '，使有效生物量取 3.813 次方');
+    assert.equal(t('Requires: 1 Animal reset (1)'), '需要：1 次动物重置 (1)');
+    assert.equal(t('Requires: 120 Species resets and total Species combined (5)'), '需要：物种重置次数与累计获得的物种数量之和达到 120 (5)');
+});
+
 test('exact terms stay distinct and include the English names', () => {
     const t = runtime().translate;
     assert.equal(t('Totipotent'), '全能 Totipotent');

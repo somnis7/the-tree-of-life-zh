@@ -1,0 +1,15 @@
+# 《生命树》续篇简体中文
+
+这份译文按 2026 年 12 月 6 日发布的普通模式 2.071.2 核对，覆盖动物、分类学、染色体、细胞核、物种、生态系统，一直到植物与生物量。原游戏作者为 pg132，续篇由 tzh391 维护，汉化由 somnis7 独立维护。[对应上游源码](https://github.com/tzh391/The-Modding-Tree/tree/01773cec2ed3ce22a3eafaed30d65920aa30837b/next)
+
+## 在续篇原站接着玩
+
+用浏览器的用户脚本管理器安装 `continuation.user.js`，然后刷新原来的游戏标签页。继续使用平时玩的浏览器和配置，页面右下角会出现语言和字号按钮。原站仍负责读取、保存游戏进度。[续篇原站](https://tzh391.github.io/The-Modding-Tree/next/)
+
+## 使用离线版
+
+完整解压压缩包，打开根目录的 `index.html`。首次转入进度时，在原站设置中导出存档，回到离线版的「设置」选择「导入」。也可以把导出的文本存为 .txt 文件，使用「从本地文件导入到新存档槽」。以后从同一浏览器、同一位置打开游戏。
+
+## 从源码生成
+
+运行 `node tools/build-userscript.cjs` 生成单文件安装脚本。下载上述上游提交后，运行 `python tools/package-continuation.py 路径/next life-tree-zh.zip` 即可生成离线游戏包。
