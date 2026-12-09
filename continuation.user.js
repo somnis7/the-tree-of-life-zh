@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         生命树续篇 · 简体中文
 // @namespace    https://github.com/somnis7/the-tree-of-life-zh
-// @version      2026.12.09.2
+// @version      2026.12.09.3
 // @description  The Tree of Life — Chemistry Continued 普通模式简体中文
 // @match        https://tzh391.github.io/The-Modding-Tree/next/*
 // @run-at       document-end
@@ -821,7 +821,7 @@
         "Add .03 * Organ upgrades to I'm's base but remove the +1 from I'm base": 'I’m 底数增加 .03 × 器官升级数量，但移除其底数中的 ＋1',
         'Double DNA gain exponent and DNA base gain is log10(Amino Acid)': 'DNA 产量指数翻倍；DNA 基础产量变为 log10(氨基酸)',
         "Token II buyables' cost exponent is .75": '代币 II 购买项的花费指数变为 .75',
-        "Square can't base and filtering no longer costs": 'can’t 的底数取平方；过滤不再消耗',
+        "Square can't base and filtering no longer costs": '「无法」的底数取平方，过滤不再消耗',
         'or': '或',
         'Organs and Tissues reset nothing and Token II via Token cost formula is x': '器官和组织重置不再清除任何内容；通过代币获取代币 II 的花费公式变为 x',
         'Base Organ gain is 10^(log10(Tissues)': '器官基础产量变为 10^(log10(组织)',
@@ -992,7 +992,7 @@
 
         // A line break, colored resource, or superscript can split one description into several text nodes.
         'Per lung upgrade log10(': '每项肺升级使空气产量乘以 log10(',
-        "log10(Contaiminants)) multiplies Air gain and autobuy can't": "log10(污染物))，并解锁自动购买 can't",
+        "log10(Contaiminants)) multiplies Air gain and autobuy can't": 'log10(污染物))，并解锁自动购买「无法」',
         'You always bank air to Larynx and autobuy refuse': '产生的空气始终计入喉挑战的储量；自动购买 refuse',
         "You always bank air to Trachea and Larynx's log10 is raised to log2(Lung upgrades)": '产生的空气始终计入气管挑战的储量；喉挑战效果公式中的 log10(x) 取 log2(肺升级数) 次方',
         "You always bank air to Primary Bronchi and Token II buyables' cost exponent is .7": '产生的空气始终计入一级支气管挑战的储量；代币 II 购买项的花费指数变为 .7',
@@ -4171,6 +4171,124 @@
     }
     for (const unlocked of [false, true]) html[preview(unlocked, 0)] = preview(unlocked, 1);
 })(typeof window === 'undefined' ? globalThis : window);
+
+/* Navigation and controls shared by the Micro layer and the Cells minigames. */
+(function (root) {
+    'use strict';
+    const zh = root.LIFE_ZH;
+    zh.terms.Micro = '微观';
+    Object.assign(zh.exact, {
+        'Micro': '微观',
+        'Activate': '启动',
+        'Jump to Stem Cells': '前往干细胞',
+        'Base gain = log10(log10(log10(Points)))/1000': '基础产量 = log10(log10(log10(生命点))) / 1000',
+        'Warning: This tab does not do anything, except provide side entertainment': '本页是独立的小游戏。',
+        'That means you can safely ignore this tab': '可以跳过，主线进度不受影响。',
+    });
+    zh.rules.unshift(
+        [/^Unlock the (Mu|Lambda|Kappa|Iota) minigame$/, (_, name) => '进入 ' + zh.exact[name] + '小游戏'],
+        [/^Time left: (?:(\d+)m )?([\d.,]+)(µs|ms|s)$/, (_, minutes, value, unit) =>
+            '剩余时间：' + (minutes ? minutes + ' 分 ' : '') + value + ' ' + ({ 'µs': '微秒', ms: '毫秒', s: '秒' })[unit]],
+        [/^The bar value is currently (\S+)$/, '进度条当前值：$1'],
+        [/^You are getting (\S+) Micro per second$/, '每秒获得 $1 微观'],
+    );
+})(typeof window === 'undefined' ? globalThis : window);
+
+/* Micro's three buyables share the implied prefix "Micro" in their English names. */
+(function (root) {
+    'use strict';
+    const zh = root.LIFE_ZH;
+    Object.assign(zh.exact, {
+        '...waves': '微波',
+        '...soft': '微软',
+        '...phone': '麦克风',
+        'Micrometer': '微米',
+        'Microfilament': '微丝',
+        'Microorganism': '微生物',
+        'Micromanagement': '微观管理',
+        'Microcomputer': '微型计算机',
+        'Microfiber': '微纤维',
+        'Micronutrient': '微量营养素',
+        'Each of the first 900 achievements reduces ...waves cost double exponent by .001':
+            '前 900 项成就每项使微波花费公式 2^(x^e) 中的 e 减少 0.001。',
+        'Each Nucleus past 25 adds .01 to ...waves base':
+            '细胞核超过 25 个后，每多一个，微波效果的底数增加 0.01。',
+        // The actual cost functions for buyables 12 and 13 remove their initial multipliers here.
+        'Remove ...soft and ...waves base costs': '移除微软与麦克风的基础花费。',
+        'Autobuy ...waves and per upgrade ...waves levels multiply Micro gain':
+            '自动购买微波。每项微观升级都使微观产量乘以微波等级。',
+        'Autobuy ...phone and its cost base is 99':
+            '自动购买麦克风，其花费底数变为 99。',
+        'Autobuy ...soft and waves levels are brought up to multiples of 10':
+            '自动购买微软，微波等级向上取整至 10 的倍数。',
+        'Bulk ...waves and ...phone': '微波和麦克风可一次买到上限。',
+        'log10(Tokens)^x': 'log10(累计代币数)^x',
+        'log10(log10(Cells))^x': 'log10(log10(细胞数))^x',
+    });
+    zh.rules.unshift(
+        [/^: \*(.+) to Micro gain$/, '：微观产量 ×$1'],
+        [/^: (.+) Micro$/, '：$1 微观'],
+    );
+})(typeof window === 'undefined' ? globalThis : window);
+
+/* Upgrade and buyable text shared by Cells and the four Micro minigames. */
+(function (root) {
+    'use strict';
+    const zh = root.LIFE_ZH;
+    const symbols = { Mu: 'μ', Lambda: 'λ', Kappa: 'κ', Iota: 'ι' };
+    Object.assign(zh.exact, {
+        'Sinusoidal (Mu)': '正弦波（μ）',
+        'Squeeze (Mu)': '挤压（μ）',
+        'Prime (Iota)': '质数（ι）',
+        'Even (Iota)': '偶数（ι）',
+        'Odd (Iota)': '奇数（ι）',
+        'Slowdown': '减速',
+        '1+Kappa': '1+κ',
+        'multiplies Kappa gain and the bar changes twice as fast': '是 κ 产量的倍率，进度条变化速度翻倍。',
+        'Sinusoidal exponent is not square rooted and shRNA base is sqrt(Mu)': '正弦波的指数不再开平方，shRNA 的底数变为 √μ。',
+        'Cells multiply Kappa gain, log10(Kappa) multiplies DNA Science gain, and the bar changes twice as fast': 'κ 产量乘以细胞数，DNA 科学产量乘以 log10(κ)，进度条变化速度翻倍。',
+        'Tokens multiply Infrared base and dilate Life Point gain': '红外线的底数和生命点产量的膨胀指数均乘以累计代币数。',
+        'Prime is always activated, Prime levels are no longer reset, and log10(Prime levels)': '质数始终生效，重置时保留等级。log10(质数等级)',
+        'multiply Stem Cell gain': '是干细胞产量的倍率。',
+    });
+    zh.rules.unshift(
+        [/^(Mu|Lambda|Kappa|Iota) (I|II|III|IV|V)$/, (_, name, rank) => zh.exact[name] + ' ' + rank],
+        [/^:\s*\*(\S+) to (Mu|Iota) gain$/, (_, value, name) => '：' + symbols[name] + ' 产量 ×' + value],
+        [/^(:\s*)?([\d.,eEF+^-]+) (Mu|Lambda|Kappa|Iota)$/, (_, prefix, value, name) => (prefix ? '：' : '') + value + ' ' + symbols[name]],
+    );
+}(typeof window !== 'undefined' ? window : globalThis));
+
+/* The Micro shortcut reuses Cells' Stem buyables and challenges. */
+(function (root) {
+    'use strict';
+    const zh = root.LIFE_ZH;
+    Object.assign(zh.exact, {
+        'Multiply Stem Cell and DNA Science gain per Cell challenge completion':
+            '每次完成细胞挑战，都为干细胞和 DNA 科学的产量提供一份倍率加成。',
+    });
+    const stemTargets = {
+        'Stem Cell and DNA': '干细胞和 DNA 的产量',
+        'Stem Cell and DNA Science': '干细胞和 DNA 科学的产量',
+        'Stem Cell, DNA Science, and DNA': '干细胞、DNA 科学和 DNA 的产量',
+    };
+    zh.rules.unshift(
+        [/^: \*(\S+) to (Stem Cell and DNA(?: Science)?|Stem Cell, DNA Science, and DNA) gain$/,
+            (_, amount, targets) => '：' + stemTargets[targets] + ' ×' + amount],
+        // UnlockHints inserts the English name of the previous Micro buyable into a sentence.
+        [/^Next buyable( in another section)?: (\.\.\.(?:soft|phone)) — unlocks after more than (\S+) levels of (\.\.\.(?:waves|soft))\.$/,
+            (_, elsewhere, target, levels, prerequisite) => '下一项购买项' + (elsewhere ? '（其他分区）' : '') +
+                '：' + zh.exact[target] + '。解锁条件：' + zh.exact[prerequisite] + '等级超过 ' + levels + '。'],
+    );
+})(globalThis);
+
+/* In the heart tooltip and production summary, the blood labels are separate colored elements. */
+(function (root) {
+    'use strict';
+    const zh = root.LIFE_ZH;
+
+    // format() can omit the mantissa (e10,000,000) or switch to F notation.
+    zh.rules.push([/^and (Infinity|[eF]*\d[\d,.eF+\-]*)$/, '和 $1']);
+})(globalThis);
 
 /* Display-only localization. No game state, IDs, formulas, or saves are translated. */
 (function (root) {

@@ -26,7 +26,7 @@
 
         // A line break, colored resource, or superscript can split one description into several text nodes.
         'Per lung upgrade log10(': '每项肺升级使空气产量乘以 log10(',
-        "log10(Contaiminants)) multiplies Air gain and autobuy can't": "log10(污染物))，并解锁自动购买 can't",
+        "log10(Contaiminants)) multiplies Air gain and autobuy can't": 'log10(污染物))，并解锁自动购买「无法」',
         'You always bank air to Larynx and autobuy refuse': '产生的空气始终计入喉挑战的储量；自动购买 refuse',
         "You always bank air to Trachea and Larynx's log10 is raised to log2(Lung upgrades)": '产生的空气始终计入气管挑战的储量；喉挑战效果公式中的 log10(x) 取 log2(肺升级数) 次方',
         "You always bank air to Primary Bronchi and Token II buyables' cost exponent is .7": '产生的空气始终计入一级支气管挑战的储量；代币 II 购买项的花费指数变为 .7',

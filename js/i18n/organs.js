@@ -55,7 +55,7 @@
         "Add .03 * Organ upgrades to I'm's base but remove the +1 from I'm base": 'I’m 底数增加 .03 × 器官升级数量，但移除其底数中的 ＋1',
         'Double DNA gain exponent and DNA base gain is log10(Amino Acid)': 'DNA 产量指数翻倍；DNA 基础产量变为 log10(氨基酸)',
         "Token II buyables' cost exponent is .75": '代币 II 购买项的花费指数变为 .75',
-        "Square can't base and filtering no longer costs": 'can’t 的底数取平方；过滤不再消耗',
+        "Square can't base and filtering no longer costs": '「无法」的底数取平方，过滤不再消耗',
         'or': '或',
         'Organs and Tissues reset nothing and Token II via Token cost formula is x': '器官和组织重置不再清除任何内容；通过代币获取代币 II 的花费公式变为 x',
         'Base Organ gain is 10^(log10(Tissues)': '器官基础产量变为 10^(log10(组织)',

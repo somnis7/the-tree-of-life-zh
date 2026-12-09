@@ -93,6 +93,18 @@ test('continuation unlock hints retain current thresholds and operators', () => 
     }
 });
 
+test('Micro tab translates its buyables, dynamic amounts and Shift formulas', () => {
+    const zh = runtime().translate;
+    const en = runtime('en').translate;
+    const amount = '1.25e18,945';
+    assert.deepEqual(['Micro', '...waves', '...soft', '...phone'].map(zh), ['微观', '微波', '微软', '麦克风']);
+    assert.equal(zh(`You are getting ${amount} Micro per second`), `每秒获得 ${amount} 微观`);
+    assert.equal(zh(`: *${amount} to Micro gain`), `：微观产量 ×${amount}`);
+    assert.equal(zh('log10(log10(Cells))^x'), 'log10(log10(细胞数))^x');
+    assert.equal(en('...waves'), '...waves');
+    assert.equal(en(`You are getting ${amount} Micro per second`), `You are getting ${amount} Micro per second`);
+});
+
 test('plant stems and stem cells have different titles', () => {
     const api = runtime();
     assert.equal(api.translate('Stem'), '干细胞');
