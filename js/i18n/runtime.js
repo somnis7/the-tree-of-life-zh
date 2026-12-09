@@ -66,6 +66,7 @@
     }
     function translateHTML(html) {
         if (language !== 'zh-CN' || typeof html !== 'string') return html;
+        if (own(dictionary.exactHTML, html)) return dictionary.exactHTML[html];
         if (htmlCache.has(html)) return htmlCache.get(html);
         const template = document.createElement('template');
         template.innerHTML = html;
@@ -84,6 +85,18 @@
     function translateVNode(node, component) {
         if (!node) return;
         if (Array.isArray(node)) { node.forEach(child => translateVNode(child, component)); return; }
+        const name = component?.$options?.name;
+        if (language === 'zh-CN' && (name === 'chemClickable' || name === 'chem1' || name === 'chem-assignment-sliders'
+            || (name === 'toggle' && node.data?.attrs?.['aria-label'] === 'Auto H–Ne'))) {
+            const attrs = node.data?.attrs;
+            if (attrs && (attrs.title || attrs['aria-label'])) {
+                const localized = Object.assign({}, attrs);
+                for (const key of ['title', 'aria-label']) {
+                    if (typeof attrs[key] === 'string') localized[key] = translate(attrs[key]);
+                }
+                node.data = Object.assign({}, node.data, { attrs: localized });
+            }
+        }
         if (/^(input|textarea|script|style|code|pre)$/.test(node.tag || '') || node.data?.attrs?.translate === 'no') return;
         if (typeof node.text === 'string') node.text = translate(node.text);
         if (node.data?.domProps && typeof node.data.domProps.innerHTML === 'string') {

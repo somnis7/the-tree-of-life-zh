@@ -2,6 +2,7 @@
 (function (root) {
     'use strict';
     root.LIFE_ZH = {
+        exactHTML: Object.create(null),
         exact: {
             'The Tree of Life': '生命树 · The Tree of Life',
             'Save': '保存', 'Import': '导入', 'Export': '导出',

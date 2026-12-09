@@ -167,6 +167,37 @@ test('a language link overrides the saved preference without adding controls', (
     }
 });
 
+test('a Human reward keeps the publisher’s superscript and switches back to English', () => {
+    const original = 'Reward: You autocomplete Species and Ecosystem challenges, Plants resets nothing, keep an Ecosystem milestone per reset, and Contaminant gain is automaxed (<sup>*</sup>).';
+    const translated = runtime().translateHTML(original);
+    assert.match(translated, /物种.*生态系统/);
+    assert.deepEqual(translated.match(/<[^>]+>/g), original.match(/<[^>]+>/g));
+    assert.equal(runtime('en').translateHTML(original), original);
+});
+
+test('achievement spelling variants point to the corresponding Human buyables', () => {
+    const t = runtime().translate;
+    assert.match(t('Get 16 The unexamined life in not worh living levels'), /未经省察.*Tulinwl.*16/);
+    assert.match(t('Get a There is no harm with repeating a good thing level'), /好事.*Tinhiragt.*1/);
+    assert.match(t('Get 4 Researcher resets'), /4.*研究员重置/);
+});
+
+test('factory milestone requirements keep the tier superscript and the displayed milestone number', () => {
+    const api = runtime();
+    assert.equal(api.translateHTML('Requires: 22 Factory<sup>1</sup> levels (17)'), '需要：工厂<sup>1</sup>达到 22 级（17）');
+    assert.equal(api.translateHTML('Requires: 2 Factory<sup>6</sup> levels (18)'), '需要：工厂<sup>6</sup>达到 2 级（18）');
+});
+
+test('the translated staffing slider retains its element ID and input binding', () => {
+    const attrs = { type: 'range', id: 'chem-assign-workers', 'aria-label': 'Workers in K', max: 40 };
+    const listener = () => {};
+    const slider = { tag: 'input', data: { attrs, on: { input: listener } } };
+    runtime().translateVNode(slider, { $options: { name: 'chem-assignment-sliders' } });
+    assert.deepEqual({ ...slider.data.attrs }, { ...attrs, 'aria-label': 'K 的工人' });
+    assert.equal(slider.data.on.input, listener);
+    assert.equal(attrs['aria-label'], 'Workers in K');
+});
+
 test('new-game hydrogen cards, production, loss and unlock requirements render complete sentences', () => {
     const t = runtime().translate;
     assert.equal(t('You are gaining 2.12 Hydrogen per second'), '每秒产生 2.12 氢');

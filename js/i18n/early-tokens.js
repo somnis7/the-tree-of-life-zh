@@ -114,7 +114,7 @@
         'Animal': '只动物', 'Animals': '只动物', 'Genes': '基因', 'Chromosome': '条染色体', 'Chromosomes': '条染色体',
         'Nucleuse': '个细胞核', 'Nucleuses': '个细胞核', 'Species': '个物种', 'Ecosystem': '个生态系统',
         'Ecosystems': '个生态系统', 'Plant upgrade': '项植物升级', 'Plant upgrades': '项植物升级', 'Plants': '株植物',
-        'thought': '个想法', 'thoughts': '个想法',
+        'thought': '个想法', 'thoughts': '个想法', 'Human upgrades': '项人类升级', 'Human milestones': '个人类里程碑',
     };
     const achResourcesPattern = new RegExp('^Get (a|an|[\\d.,eE+^−-]+) (' + Object.keys(achievementResources).join('|') + ')$');
     const effectPattern = new RegExp('^: ([*^+])(\\S+) to (' + Object.keys(effectTargets).join('|') + ')$');
@@ -157,7 +157,7 @@
         [/^Get ([\d,]+) Dilation completions$/, '完成 $1 次「膨胀」挑战'],
         [/^Get ([\d,]+) Chromosomeless\? completions?$/, '完成 $1 次「无染色体？」挑战'],
         [/^Get ([\d,]+) Ecosystem challenges$/, '完成 $1 次生态系统挑战'],
-        [/^Get (a|[\d,]+) (Species|Human) resets?$/, (_, count, layer) => '完成 ' + (count === 'a' ? '1' : count) + ' 次' + (layer === 'Human' ? '人类' : '物种') + '重置'],
+        [/^Get (a|[\d,]+) (Species|Human|Researcher) resets?$/, (_, count, layer) => '完成 ' + (count === 'a' ? '1' : count) + ' 次' + ({Species:'物种', Human:'人类', Researcher:'研究员'})[layer] + '重置'],
         [/^(?:Complete|Get) (Anti-(?:Hydrogen|Minigame|Carbon|Oxygen|Nitrogen|Inflammatory|Omega|Psi|Chi|Phi|Upsilon|Tau|Sigma|Rho))$/, (_, challenge) => '完成「' + (dictionary.exact[challenge] || challenge) + '」挑战'],
         [numberName, achievementNumber]
     );
