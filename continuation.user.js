@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         生命树续篇 · 简体中文
 // @namespace    https://github.com/somnis7/the-tree-of-life-zh
-// @version      2026.12.09.1
+// @version      2026.12.09.2
 // @description  The Tree of Life — Chemistry Continued 普通模式简体中文
 // @match        https://tzh391.github.io/The-Modding-Tree/next/*
 // @run-at       document-end
@@ -3453,18 +3453,18 @@
         "<i>Tinhiragt</i> base is 5 and is increased to 7.5 at 58 levels and 10 / 12.5 / 15 at 1213 / 1215 / 1216 <i>Tgwitlcwl</i> levels":
             "<i>Tinhiragt</i> 底数变为 5，自身达到 58 级时升至 7.5。<i>Tgwitlcwl</i> 达到 1213／1215／1216 级时，底数升至 10／12.5／15。",
         "The <i>Siok</i> cost base is divided by 1000":
-            "<i>Siok</i> 的花费底数除以 1000。",
-        "Add .01 to the <i>Siok</i> base": "<i>Siok</i> 的底数增加 0.01。",
+            "将 <i>Siok</i> 的花费底数除以 1000。",
+        "Add .01 to the <i>Siok</i> base": "使 <i>Siok</i> 的底数增加 0.01。",
         "<bdi style='font-size: 80%'>At 4e11,624 / 2e11,653 / 2e11,691 / 1e11,721 / 1e11,759 add .001 to the <i>Siok</i> base and at 1e11,778 Humans double these effects</bdi>":
             "<bdi style='font-size: 80%'>人类达到 4e11,624、2e11,653、2e11,691、1e11,721、1e11,759 时，<i>Siok</i> 底数各增加 0.001。达到 1e11,778 时，上述加成翻倍。</bdi>",
         "<i>Siok</i> cost base is 1e15,000 more and each <i>Siok</i> level after 3100 (3095 at 1e95,455 Humans) divides its cost base by 1.001":
             "<i>Siok</i> 的花费底数乘以 1e15,000。<i>Siok</i> 超过 3100 级后，每级使其花费底数除以 1.001。人类达到 1e95,455 后，从 3095 级开始计。",
         "Halve <i>Hual</i> base and each 1 / 2 <i>Hual</i> levels past 3300 subtract 1 / .01 from the <i>Badwaftapw</i> / <i>Tulinwl</i> base":
-            "<i>Hual</i> 的底数减半。<i>Hual</i> 超过 3300 级后，每级使 <i>Badwaftapw</i> 底数降低 1，每 2 级使 <i>Tulinwl</i> 底数降低 0.01。",
+            "将 <i>Hual</i> 的底数减半。<i>Hual</i> 超过 3300 级后，每级使 <i>Badwaftapw</i> 底数降低 1，每 2 级使 <i>Tulinwl</i> 底数降低 0.01。",
         "Each <i>Hual</i> levels past 3300 subtract .0001 from the <i>Tgwitlcwl</i> base and at 1e114,260 Humans Stem base is 2":
-            "<i>Hual</i> 超过 3300 级后，每级使 <i>Tgwitlcwl</i> 底数降低 0.0001。人类达到 1e114,260 时，茎的底数变为 2。",
+            "当 <i>Hual</i> 超过 3300 级后，每级使 <i>Tgwitlcwl</i> 底数降低 0.0001。人类达到 1e114,260 时，茎的底数变为 2。",
         "Each 8th <i>Hual</i> level past 3300 adds .001 to <i>Tgwitlcwl</i>'s base (max 250 times) and at 1e114,844 Humans Mastery III's base is 1.325":
-            "<i>Hual</i> 超过 3300 级后，每增 8 级，<i>Tgwitlcwl</i> 的底数增加 0.001，最多 250 次。人类达到 1e114,844 时，精通 III 底数变为 1.325。",
+            "当 <i>Hual</i> 超过 3300 级后，每增 8 级，<i>Tgwitlcwl</i> 的底数增加 0.001，最多 250 次。人类达到 1e114,844 时，精通 III 底数变为 1.325。",
     });
 })(typeof window === 'undefined' ? globalThis : window);
 

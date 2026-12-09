@@ -182,6 +182,16 @@ test('achievement spelling variants point to the corresponding Human buyables', 
     assert.match(t('Get 4 Researcher resets'), /4.*研究员重置/);
 });
 
+test('Human upgrade translations preserve inline tags and the placement of the surrounding text', () => {
+    const dictionary = { exact: {}, exactHTML: {} };
+    const source = fs.readFileSync(path.join(root, 'js/i18n/human-upgrades.js'), 'utf8');
+    vm.runInNewContext(source, { LIFE_ZH: dictionary });
+    const structure = html => html.match(/<[^>]+>|[^<]+/g).map(part => part.startsWith('<') ? part : '#text');
+    for (const [english, chinese] of Object.entries(dictionary.exactHTML)) {
+        assert.deepEqual(structure(chinese), structure(english), english);
+    }
+});
+
 test('factory milestone requirements keep the tier superscript and the displayed milestone number', () => {
     const api = runtime();
     assert.equal(api.translateHTML('Requires: 22 Factory<sup>1</sup> levels (17)'), '需要：工厂<sup>1</sup>达到 22 级（17）');
