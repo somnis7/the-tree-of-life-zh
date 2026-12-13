@@ -44335,7 +44335,7 @@ addLayer("pl", {
                         },
                         cost:() => new Decimal(200),
                         unlocked(){
-                                return player.pl.best.gte(150) || player.hu.unlocked
+                                return player.pl.best.gte(198) || player.hu.unlocked
                         }, // hasUpgrade("pl", 44)
                 },
                 45: {
@@ -45059,7 +45059,7 @@ addLayer("hu", {
                         description(){
                                 return "Up Quark's exponent is Animaless? completions - 100 (min 7) and apply Humans I per milestone"
                         },
-                        cost:() => new Decimal(1e5),
+                        cost:() => new Decimal(2e5),
                         unlocked(){
                                 return player.pl.best.gte(276) || hasUpgrade("hu", 12)
                         }, // hasUpgrade("hu", 12)
@@ -45072,7 +45072,7 @@ addLayer("hu", {
                                 if (player.r.unlocked) return "Add 1 to the Human gain exponent per upgrade - 2"
                                 return "Add 1 to the Human gain exponent per upgrade - 2 and bulk 10x Token II buyables"
                         },
-                        cost:() => new Decimal(1e5),
+                        cost:() => new Decimal(3e5),
                         unlocked(){
                                 return player.pl.best.gte(285) || hasUpgrade("hu", 13)
                         }, // hasUpgrade("hu", 13)
@@ -45097,7 +45097,7 @@ addLayer("hu", {
                         description(){
                                 return "Each other Plant past 358 subtracts .001 from the Mastery III base (max 10)"
                         },
-                        cost:() => new Decimal(1e9),
+                        cost:() => new Decimal(5e9),
                         unlocked(){
                                 return player.pl.best.gte(345) || hasUpgrade("hu", 15)
                         }, // hasUpgrade("hu", 15)

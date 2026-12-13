@@ -105,6 +105,30 @@ test('Micro tab translates its buyables, dynamic amounts and Shift formulas', ()
     assert.equal(en(`You are getting ${amount} Micro per second`), `You are getting ${amount} Micro per second`);
 });
 
+test('Life challenge controls and Extreme research tabs translate independently of the save', () => {
+    const t = runtime().translate;
+    assert.equal(t('Display Gems'), '显示宝石');
+    assert.equal(t('Display description (shift for effect)'), '显示说明（按住 Shift 查看效果）');
+    assert.equal(t('H Research'), '氢研究');
+    assert.equal(t('DNA Sci XLIII'), 'DNA 科学 XLIII');
+    assert.equal(t('Oxygen Science gain is currently 1.23e5,000/s '), '氧科学产量：1.23e5,000/秒 ');
+    assert.equal(t(': *1e35 to Oxygen Science and B point gain'), '：氧科学和B 点产量 ×1e35');
+    assert.equal(runtime('en').translate('Display Gems'), 'Display Gems');
+});
+
+test('continuation changelog lines include the dash added by normalUpdate', () => {
+    const t = runtime().translate;
+    const script = fs.readFileSync(path.join(root, 'next/js/chemistryContinuation.js'), 'utf8');
+    const lines = script.split('const normalUpdate =')[1].matchAll(/^        ("[^\n]+"),\r?$/gm);
+    let checked = 0;
+    for (const [, literal] of lines) {
+        const label = '- ' + JSON.parse(literal);
+        assert.match(t(label), /^- .*[\u3400-\u9fff]/, label);
+        checked++;
+    }
+    assert.ok(checked >= 38);
+});
+
 test('plant stems and stem cells have different titles', () => {
     const api = runtime();
     assert.equal(api.translate('Stem'), '干细胞');

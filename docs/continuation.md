@@ -1,6 +1,6 @@
 # 《生命树》续篇简体中文
 
-这份译文对应普通模式 2.071.2。植物之后可继续查看人类的想法与挑战、研究员的工厂，以及化学周期表和人员分配说明。原游戏作者为 pg132，续篇由 tzh391 维护，汉化由 somnis7 独立维护。[对应上游源码](https://github.com/tzh391/The-Modding-Tree/tree/01773cec2ed3ce22a3eafaed30d65920aa30837b/next)
+这份译文对应普通模式 2.071.2。植物之后可继续查看人类的想法与挑战、研究员的工厂，以及化学周期表和人员分配说明。原游戏作者为 pg132，续篇由 tzh391 维护，汉化由 somnis7 独立维护。[对应上游源码](https://github.com/tzh391/The-Modding-Tree/tree/53660ebdc86efdee313d4870d9ff2b29142ed94f/next)
 
 ## 在续篇原站接着玩
 
