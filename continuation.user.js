@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         生命树续篇 · 简体中文
 // @namespace    https://github.com/somnis7/the-tree-of-life-zh
-// @version      2026.12.13.1
+// @version      2026.12.22.1
 // @description  The Tree of Life — Chemistry Continued 普通模式简体中文
 // @match        https://tzh391.github.io/The-Modding-Tree/next/*
 // @run-at       document-end
@@ -4720,7 +4720,8 @@
                 const labels = { Reward: '奖励：', Currently: '当前：', Next: '下一项：', Cost: '花费：', Goal: '目标：' };
                 result = labels[label[1]] + translate(label[2]);
             } else if (effect) {
-                result = '，' + translate(effect[1]);
+                // Some effect descriptions already include the separator in Chinese.
+                result = '，' + translate(effect[1]).replace(/^[，,]+\s*/, '');
             } else {
                 for (const [pattern, replacement] of dictionary.rules) {
                     if (pattern.test(key)) { result = key.replace(pattern, replacement); break; }

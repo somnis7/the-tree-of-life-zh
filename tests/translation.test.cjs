@@ -142,6 +142,10 @@ test('plant stems and stem cells have different titles', () => {
 test('game-generated headers translate the effect and preserve the milestone number', () => {
     const t = runtime().translate;
     assert.equal(t(', raising effective Biomass to the 3.813-th power'), '，使有效生物量取 3.813 次方');
+    const species = ',  affecting various things by 45,664,414.';
+    assert.equal(t(species), '，当前物种效果为 45,664,414。');
+    assert.equal(runtime('en').translate(species), species);
+    assert.equal(t('Requires: 1e11,457 Humans (65)'), '需要：1e11,457 人类 (65)');
     assert.equal(t('Requires: 1 Animal reset (1)'), '需要：1 次动物重置 (1)');
     assert.equal(t('Requires: 120 Species resets and total Species combined (5)'), '需要：物种重置次数与累计获得的物种数量之和达到 120 (5)');
 });
